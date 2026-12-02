@@ -12,7 +12,7 @@ export const FAQ_DATA = {
     },
     {
       question: "How much does a dermatologist consultation cost?",
-      answer: "The initial dermatologist consultation cost is INR 500. The cost of follow up appointments are separate. The best dermatologist in Ludhiana, at Puri Skin Clinic offers the best consultation as well as the best treatment at economical rates."
+      answer: "The initial dermatologist consultation cost is INR 600. The cost of follow up appointments are separate. The best dermatologist in Ludhiana, at Puri Skin Clinic offers the best consultation as well as the best treatment at economical rates."
     },
     {
       question: "Which skin problems are treated at your clinic?",
