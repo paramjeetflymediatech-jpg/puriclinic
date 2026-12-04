@@ -3,7 +3,7 @@
  * Use this to populate Accordions or FAQ sections across the site.
  */
 import { FaMapMarkerAlt, FaClock, FaEnvelope, FaPhoneAlt, FaFacebook, FaInstagram, FaYoutube } from 'react-icons/fa';
-
+import { Link } from 'react-router-dom';
 export const FAQ_DATA = {
   general: [
     {
@@ -11,8 +11,8 @@ export const FAQ_DATA = {
       answer: "Puri Skin Clinic is the best skin clinic in Ludhiana where Dr Gurinderjit Singh Puri and Dr Ashwajit Singh provides all types of skin treatments at affordable prices."
     },
     {
-      question: 'Do you offer stretch marks removal treatment in Ludhiana?',
-      answer: 'Yes, at Puri Skin Clinic, our MD dermatologists offer safe and advanced stretch marks reduction using US-FDA-approved Fractional CO2 laser, MNRF and PRP procedures. Read our full guide on stretch marks removal treatment in Ludhiana.</a>'
+      question: `Do you offer stretch marks removal treatment in Ludhiana?',
+      answer: 'Yes, at Puri Skin Clinic, our MD dermatologists offer safe and advanced stretch marks reduction using US-FDA-approved Fractional CO2 laser, MNRF and PRP procedures. Read our full guide on ${ <Link href="https://puriskinclinic.com/stretch-marks-removal-treatment-in-ludhiana-what-works-what-doesnt-and-what-to-expect/">stretch marks removal treatment in Ludhiana.</Link>}`
     },
     {
       question: "How much does a dermatologist consultation cost?",
