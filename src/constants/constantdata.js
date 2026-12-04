@@ -3,7 +3,7 @@
  * Use this to populate Accordions or FAQ sections across the site.
  */
 import { FaMapMarkerAlt, FaClock, FaEnvelope, FaPhoneAlt, FaFacebook, FaInstagram, FaYoutube } from 'react-icons/fa';
-import { Link } from 'react-router-dom';
+import { Link } from 'next/link';
 export const FAQ_DATA = {
   general: [
     {
