@@ -85,9 +85,16 @@ function FaqItem({ faq, index, isOpen, onClick }) {
       </button>
       
       <div className={`transition-all duration-500 ease-in-out ${isOpen ? 'max-h-[500px] opacity-100 p-6 pt-0' : 'max-h-0 opacity-0 overflow-hidden'}`}>
-        <p className="text-black font-small leading-relaxed border-t border-slate-50 pt-4">
-          {faq.answer}
-        </p>
+        {typeof faq.answer === 'string' ? (
+          <p
+            className="text-black font-small leading-relaxed border-t border-slate-50 pt-4 [&_a]:text-[#EA6490] [&_a]:underline [&_a]:font-semibold hover:[&_a]:text-[#d4547a]"
+            dangerouslySetInnerHTML={{ __html: faq.answer }}
+          />
+        ) : (
+          <p className="text-black font-small leading-relaxed border-t border-slate-50 pt-4">
+            {faq.answer}
+          </p>
+        )}
       </div>
     </div>
   );
