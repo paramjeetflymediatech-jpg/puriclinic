@@ -12,7 +12,7 @@ export const FAQ_DATA = {
     },
     {
       question: 'Do you offer stretch marks removal treatment in Ludhiana?',
-      answer: 'Yes, at Puri Skin Clinic, our MD dermatologists offer safe and advanced stretch marks reduction using US-FDA-approved Fractional CO2 laser, MNRF and PRP procedures. Read our full guide on <a href="https://puriskinclinic.com/stretch-marks-removal-treatment-in-ludhiana-what-works-what-doesnt-and-what-to-expect/">stretch marks removal treatment in Ludhiana.</a>'
+      answer: 'Yes, at Puri Skin Clinic, our MD dermatologists offer safe and advanced stretch marks reduction using US-FDA-approved Fractional CO2 laser, MNRF and PRP procedures. Read our full guide on stretch marks removal treatment in Ludhiana.</a>'
     },
     {
       question: "How much does a dermatologist consultation cost?",
