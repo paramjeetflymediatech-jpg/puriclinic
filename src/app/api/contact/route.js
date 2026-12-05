@@ -1,11 +1,20 @@
 import { NextResponse } from 'next/server';
 import { Contact } from '@/lib/models';
 import nodemailer from 'nodemailer';
+import { verifyTurnstileToken } from '@/lib/turnstile';
 
 export async function POST(request) {
   try {
     const body = await request.json();
-    const { name, phone, email, message } = body;
+    const { name, phone, email, message, turnstileToken } = body;
+
+    const turnstileCheck = await verifyTurnstileToken(turnstileToken, request);
+    if (!turnstileCheck.success) {
+      return NextResponse.json(
+        { error: turnstileCheck.error },
+        { status: 400 }
+      );
+    }
 
     // Basic validation
     if (!name || !phone || !message) {

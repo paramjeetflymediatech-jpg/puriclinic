@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { FaUser, FaPhone, FaCommentDots, FaCheckCircle, FaExclamationCircle } from 'react-icons/fa';
+import TurnstileWidget from '@/components/TurnstileWidget/TurnstileWidget';
 
 export default function AppointmentForm({ theme = 'default' }) {
   const [formData, setFormData] = useState({
@@ -14,7 +15,10 @@ export default function AppointmentForm({ theme = 'default' }) {
   
   const [status, setStatus] = useState({ type: '', message: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState('');
+  const [turnstileResetKey, setTurnstileResetKey] = useState(0);
 
+  const hasTurnstile = Boolean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY);
   const isClinical = theme === 'clinical';
   const isPink = theme === 'pink';
 
@@ -25,14 +29,20 @@ export default function AppointmentForm({ theme = 'default' }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setIsSubmitting(true);
     setStatus({ type: '', message: '' });
+
+    if (hasTurnstile && !turnstileToken) {
+      setStatus({ type: 'error', message: 'Please complete the security verification.' });
+      return;
+    }
+
+    setIsSubmitting(true);
 
     try {
       const res = await fetch('/api/appointments', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData)
+        body: JSON.stringify({ ...formData, turnstileToken })
       });
       
       const data = await res.json();
@@ -47,6 +57,10 @@ export default function AppointmentForm({ theme = 'default' }) {
       setStatus({ type: 'error', message: 'Failed to submit. Please try again.' });
     } finally {
       setIsSubmitting(false);
+      if (hasTurnstile) {
+        setTurnstileToken('');
+        setTurnstileResetKey((k) => k + 1);
+      }
     }
   };
 
@@ -135,6 +149,13 @@ export default function AppointmentForm({ theme = 'default' }) {
           ></textarea>
         </div>
       </div>
+
+      <TurnstileWidget
+        onVerify={setTurnstileToken}
+        onExpire={() => setTurnstileToken('')}
+        onError={() => setTurnstileToken('')}
+        resetKey={turnstileResetKey}
+      />
 
       <button 
         type="submit" 
