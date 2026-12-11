@@ -595,7 +595,7 @@ export const FAQ_DATA = {
     },
     {
       question: "Can melasma be treated during pregnancy?",
-      answer: 'We typically wait until after pregnancy and breastfeeding to start intensive treatments, as melasma (often called "the mask of pregnancy") can resolve naturally after childbirth. Read our <a href="https://puriskinclinic.com/melasma-treatment-before-after-case-study-42-year-old-ludhiana-patient/">Melasma Treatment Before and After Case Study </a> to see how a 42-year-old Ludhiana patient achieved 80% clearance in 60 days after steroid cream damage.'
+      answer: 'We typically wait until after pregnancy and breastfeeding to start intensive treatments, as melasma (often called "the mask of pregnancy") can resolve naturally after childbirth. Read our <a href="https://puriskinclinic.com/melasma-treatment-before-and-after-2-months-patient-results-in-ludhiana/">Melasma Treatment Before and After Case Study </a> to see how a 42-year-old Ludhiana patient achieved 80% clearance in 60 days after steroid cream damage.'
     },
     {
       question: "Are chemical peels safe for melasma?",
