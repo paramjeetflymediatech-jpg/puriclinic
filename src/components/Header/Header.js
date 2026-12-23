@@ -153,6 +153,7 @@ const Header = () => {
       return [
         { name: 'Dr Gurinderjit Singh Puri', link: '/dr-gurinderjit-singh/' },
         { name: 'Dr Ashwajit Singh', link: '/dr-ashwajit-singh/' },
+        { name: 'Best Skin Doctor in Ludhiana', link: '/best-skin-doctor-in-ludhiana/' },
       ];
   };
 

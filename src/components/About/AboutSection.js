@@ -81,6 +81,13 @@ const AboutSection = () => {
             >
               Read More
             </Link>
+            <Link
+              href="/best-skin-doctor-in-ludhiana/"
+              className="bg-[#EA6490] text-white px-[36px] py-[15px] rounded-[50px] text-[16px] font-semibold border-[1px] border-[#EA6490] hover:bg-white hover:text-slate-900 hover:border-white transition-all duration-300"
+              style={{ fontFamily: "var(--font-nunito-sans), 'Nunito Sans', sans-serif" }}
+            >
+              Best Skin Doctor in Ludhiana
+            </Link>
           </div>
         </div>
 

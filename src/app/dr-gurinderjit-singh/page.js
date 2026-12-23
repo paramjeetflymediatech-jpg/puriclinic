@@ -393,6 +393,12 @@ export default async function DrGurinderjitSingh() {
                 >
                   <FaPhoneAlt /> Call Clinic Directly
                 </a>
+                <Link
+                  href="/best-skin-doctor-in-ludhiana/"
+                  className="inline-flex items-center gap-3 bg-white/10 text-white px-8 py-4 rounded-full font-bold uppercase tracking-wider text-xs hover:bg-[#4CA6AE] transition-all active:scale-95 border border-white/20"
+                >
+                  Best Skin Doctor in Ludhiana <FaChevronRight />
+                </Link>
               </div>
             </div>
           </div>

@@ -69,7 +69,8 @@ export default async function sitemap() {
     '/vitiligo-treatment',
     '/wart-removal-in-ludhiana',
     "/dr-gurinderjit-singh",
-    "/dr-ashwajit-singh"
+    "/dr-ashwajit-singh",
+    "/best-skin-doctor-in-ludhiana"
   ].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),

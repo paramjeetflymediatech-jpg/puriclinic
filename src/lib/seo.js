@@ -170,6 +170,11 @@ const DEFAULTS = {
     description: 'Dr. Ashwajit Singh is an expert dermatologist at Puri Skin Clinic, Ludhiana, specializing in clinical dermatology, laser procedures, and aesthetic skin treatments.',
     keywords: 'Dr Ashwajit Singh, dermatologist Ludhiana, skin specialist Ludhiana, Puri Skin Clinic',
   },
+  'best-skin-doctor-in-ludhiana': {
+    title: 'Best Skin Doctor in Ludhiana | MD Dermatologists Punjab',
+    description: 'Searching best skin doctor in Ludhiana? Consult MD Skin specialist Dr. Gurinderjit Singh Puri and Dr. Ashwajit Singh, 50 years of combined experience. Book Now.',
+    keywords: 'best skin doctor in Ludhiana, skin doctor in Ludhiana, skin specialist in Ludhiana, dermatologist in Ludhiana, best skin specialist in Ludhiana, best skin doctor in Ludhiana DMC, best skin doctor in Ludhiana near me',
+  },
 };
 
 /**

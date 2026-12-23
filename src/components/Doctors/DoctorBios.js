@@ -101,6 +101,17 @@ const DoctorBios = () => {
           </div>
         </div>
 
+        {/* Link to Best Skin Doctor in Ludhiana Page */}
+        <div className="text-center pt-4">
+          <Link
+            href="/best-skin-doctor-in-ludhiana/"
+            className="inline-flex items-center gap-3 bg-white text-slate-900 hover:bg-[#EA6490] hover:text-white px-10 py-4 rounded-full text-sm font-bold uppercase tracking-widest transition-all shadow-xl active:scale-95"
+          >
+            <FaCheckCircle className="text-[1.1rem]" aria-hidden="true" />
+            Best Skin Doctor in Ludhiana – Know Our Specialists
+          </Link>
+        </div>
+
       </div>
     </section>
   );

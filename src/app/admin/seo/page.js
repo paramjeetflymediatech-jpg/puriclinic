@@ -15,6 +15,7 @@ const PAGES = [
   { key: 'services', label: 'Services' },
   { key: 'dr-gurinderjit-singh', label: 'Dr. Gurinderjit Singh' },
   { key: 'dr-ashwajit-singh', label: 'Dr. Ashwajit Singh' },
+  { key: 'best-skin-doctor-in-ludhiana', label: 'Best Skin Doctor in Ludhiana' },
   { key: 'contact-us', label: 'Contact Us' },
   { key: 'book-appointment', label: 'Book Appointment' },
   { key: 'blogs', label: 'Blogs' },

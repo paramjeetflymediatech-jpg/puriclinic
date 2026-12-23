@@ -46,6 +46,15 @@ export default function DoctorsClient() {
           <p className="max-w-2xl mx-auto text-slate-500 text-lg md:text-xl font-medium leading-relaxed">
             Puri Skin Clinic is home to world-class dermatologists and aesthetic specialists dedicated to delivering science-backed results.
           </p>
+          <div className="mt-8 flex justify-center">
+            <Link
+              href="/best-skin-doctor-in-ludhiana/"
+              className="inline-flex items-center gap-3 bg-[#EA6490] text-white px-8 py-4 rounded-full font-bold text-xs md:text-sm uppercase tracking-wider hover:bg-slate-900 transition-all shadow-lg"
+            >
+              <span>Best Skin Doctor in Ludhiana – MD Dermatologists</span>
+              <FaChevronRight size={11} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </div>
 

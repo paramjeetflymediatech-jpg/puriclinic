@@ -57,6 +57,7 @@ const Footer = () => {
               <ul className="flex flex-col gap-[18px]">
                 {[
                   { name: 'About Us', link: '/about-us/' },
+                  { name: 'Best Skin Doctor in Ludhiana', link: '/best-skin-doctor-in-ludhiana/' },
                   { name: 'Services', link: '/services/' },
                   { name: 'Blogs', link: '/blogs/' },
                   { name: 'Gallery', link: '/gallery/' },

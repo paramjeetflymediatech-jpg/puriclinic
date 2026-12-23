@@ -169,6 +169,16 @@ export default function AboutUsClient() {
                   </div>
                 ))}
               </div>
+
+              <div className="pt-2 flex flex-wrap gap-4">
+                <Link
+                  href="/best-skin-doctor-in-ludhiana/"
+                  className="inline-flex items-center gap-3 bg-[#EA6490] text-white px-8 py-4 rounded-full font-bold text-sm hover:bg-slate-900 transition-all shadow-lg"
+                >
+                  <span>Best Skin Doctor in Ludhiana – Meet Our MD Dermatologists</span>
+                  <FaChevronRight size={12} aria-hidden="true" />
+                </Link>
+              </div>
             </div>
 
           </div>

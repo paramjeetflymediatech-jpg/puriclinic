@@ -889,6 +889,28 @@ export const FAQ_DATA = {
       question: "How are the best treatment pathways determined by you for patients?",
       answer: "Every treatment approach is designed according to the unique lifestyle, past medical history and goals of the patients. We believe in transparent communication so that patients understand the benefits and alternatives of recommended treatment approaches."
     }
+  ],
+  bestSkinDoctor: [
+    {
+      question: "Who is the best skin doctor in Ludhiana?",
+      answer: "When we say “best” it depends on your skin concern. An ideal way is to look for an MD dermatologist in Ludhiana that offers a diagnosis-based approach and check for their experience. Dr Gurinderjit Singh Puri and Dr. Ashwajit Singh with combined 50 years of experience have delivered many successful case studies and are known to have brilliant medical acumen."
+    },
+    {
+      question: "How do I choose the right dermatologist in Ludhiana?",
+      answer: "Always prefer a dermatologist in Ludhiana with MD/DNB qualified and registered plus have a good number of years of practice. Check for their testimonials and case studies."
+    },
+    {
+      question: "Is there a skin specialist in Ludhiana with DMC experience?",
+      answer: "Yes. Dr. Gurinderjit Singh Puri is an MBBS and MD alumnus of Dayanand Medical College and Hospital (DMCH), Ludhiana. Dr. Ashwajit Singh holds his MBBS from DMC Ludhiana, MD Dermatology from JSS Mysore, and completed his Senior Residency (Ex-Senior Resident) at Dayanand Medical College & Hospital (DMCH), Ludhiana. Both offer consultations at their clinic on Pakhowal Road, Ludhiana."
+    },
+    {
+      question: "Should I visit a hospital or a dermatology clinic for skin problems in Ludhiana?",
+      answer: "For most skin and hair concerns, a dermatologist-led clinic in Ludhiana is the right place. The skin doctors in clinic can diagnose then and there and start the treatment. Hospitals are better suited for severe or emergency conditions. In an emergency, visit hospital near you."
+    },
+    {
+      question: "How to book an appointment with top dermatologist in Ludhiana and what is consultation fee?",
+      answer: "Consultation for skin doctors, Dr. Gurinderjit Singh Puri / Dr. Ashwajit Singh can be taken by prior appointments only via phone, WhatsApp or though website. In-clinic consultation is INR 600 and tele/video consultation is INR 2000. Rates may change, so please confirm by calling the clinic beforehand."
+    }
   ]
 };
 
