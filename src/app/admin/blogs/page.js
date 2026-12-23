@@ -1,7 +1,6 @@
 'use client';
-import { useEffect, useState } from 'react';
-import { FaTimes, FaUpload, FaPenNib, FaLink, FaAlignLeft, FaUserMd, FaListUl, FaPlus } from 'react-icons/fa';
-import Link from 'next/link';
+import { useEffect, useRef, useState } from 'react';
+import { FaTimes, FaUpload, FaPenNib, FaLink, FaAlignLeft, FaUserMd, FaPlus } from 'react-icons/fa';
 import dynamic from 'next/dynamic';
 import Swal from '@/lib/swal';
 import { AUTHOR_LIST, getAuthor } from '@/constants/authors';
@@ -28,15 +27,27 @@ export default function BlogsAdminPage() {
   const [uploading, setUploading] = useState(false);
   const [editingId, setEditingId] = useState(null);
   const [showForm, setShowForm] = useState(false);
+  const formRef = useRef(null);
 
   // form state
   const [formData, setFormData] = useState(INITIAL_FORM_DATA);
+
+  const scrollToTop = () => {
+    requestAnimationFrame(() => {
+      const mainEl = document.querySelector('main');
+      if (mainEl) {
+        mainEl.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  };
 
   const handleOpenNew = () => {
     setEditingId(null);
     setFormData(INITIAL_FORM_DATA);
     setShowForm(true);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    scrollToTop();
   };
 
   const handleEdit = (blog) => {
@@ -55,7 +66,7 @@ export default function BlogsAdminPage() {
       is_published: blog.is_published !== false
     });
     setShowForm(true);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    scrollToTop();
   };
 
   useEffect(() => {
@@ -173,12 +184,6 @@ export default function BlogsAdminPage() {
           <p className="text-slate-500 font-medium">Create and manage your clinic's editorial content and author bylines.</p>
         </div>
         <div className="flex flex-wrap items-center gap-3">
-          <Link
-            href="/admin/blogs/all"
-            className="flex items-center gap-2 bg-white hover:bg-slate-900 text-slate-700 hover:text-white px-6 py-3 rounded-2xl transition-all font-bold text-xs uppercase tracking-widest border border-slate-200 shadow-sm"
-          >
-            <FaListUl aria-hidden="true" /> All Blogs
-          </Link>
           {showForm ? (
             <button
               type="button"
@@ -201,7 +206,10 @@ export default function BlogsAdminPage() {
       
       {/* Form Section (shown only when adding new or editing) */}
       {showForm && (
-      <div className="bg-white p-6 sm:p-10 rounded-[2.5rem] shadow-sm border border-slate-100 mb-12 transition-all hover:shadow-xl hover:shadow-slate-100">
+      <div
+        ref={formRef}
+        className="bg-white p-6 sm:p-10 rounded-[2.5rem] shadow-sm border border-slate-100 mb-12 transition-all hover:shadow-xl hover:shadow-slate-100"
+      >
         <h2 className="text-xl font-bold mb-10 text-slate-800 flex items-center gap-3">
           <span className="w-2 h-8 bg-[#EA6490] rounded-full"></span>
           {editingId ? 'Refine Article' : 'Draft New Story'}
@@ -435,7 +443,6 @@ export default function BlogsAdminPage() {
         title="Published Articles"
         onEdit={handleEdit}
         refreshKey={refreshKey}
-        showAllLink={true}
       />
     </div>
   );
