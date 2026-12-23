@@ -18,7 +18,8 @@ import {
   FaBars, 
   FaTimes,
   FaSearch,
-  FaGoogle
+  FaGoogle,
+  FaListUl
 } from 'react-icons/fa';
 
 export default function AdminLayout({ children }) {
@@ -44,6 +45,7 @@ export default function AdminLayout({ children }) {
     { name: 'Dashboard', path: '/admin', icon: <FaHome /> },
     { name: 'Appointments', path: '/admin/appointments', icon: <FaCalendarAlt /> },
     { name: 'Blogs', path: '/admin/blogs', icon: <FaBlog /> },
+    { name: 'All Blogs', path: '/admin/blogs/all', icon: <FaListUl /> },
     { name: 'Services', path: '/admin/services', icon: <FaStethoscope /> },
     { name: 'Categories', path: '/admin/categories', icon: <FaTag /> },
     { name: 'Doctors', path: '/admin/doctors', icon: <FaUserMd /> },
