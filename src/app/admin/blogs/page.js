@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { FaTimes, FaUpload, FaPenNib, FaLink, FaAlignLeft, FaUserMd, FaListUl } from 'react-icons/fa';
+import { FaTimes, FaUpload, FaPenNib, FaLink, FaAlignLeft, FaUserMd, FaListUl, FaPlus } from 'react-icons/fa';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import Swal from '@/lib/swal';
@@ -9,25 +9,35 @@ import AdminBlogsList from '@/components/Admin/AdminBlogsList';
 
 const Editor = dynamic(() => import('@/components/Editor/Editor'), { ssr: false });
 
+const INITIAL_FORM_DATA = {
+  title: '',
+  slug: '',
+  excerpt: '',
+  content: '',
+  image_url: '',
+  author_slug: 'dr-gurinderjit-singh',
+  meta_title: '',
+  meta_description: '',
+  meta_keywords: '',
+  meta_schema: '',
+  is_published: true
+};
+
 export default function BlogsAdminPage() {
   const [refreshKey, setRefreshKey] = useState(0);
   const [uploading, setUploading] = useState(false);
   const [editingId, setEditingId] = useState(null);
+  const [showForm, setShowForm] = useState(false);
 
   // form state
-  const [formData, setFormData] = useState({
-    title: '',
-    slug: '',
-    excerpt: '',
-    content: '',
-    image_url: '',
-    author_slug: 'dr-gurinderjit-singh',
-    meta_title: '',
-    meta_description: '',
-    meta_keywords: '',
-    meta_schema: '',
-    is_published: true
-  });
+  const [formData, setFormData] = useState(INITIAL_FORM_DATA);
+
+  const handleOpenNew = () => {
+    setEditingId(null);
+    setFormData(INITIAL_FORM_DATA);
+    setShowForm(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const handleEdit = (blog) => {
     setEditingId(blog.id);
@@ -44,12 +54,21 @@ export default function BlogsAdminPage() {
       meta_schema: blog.meta_schema || '',
       is_published: blog.is_published !== false
     });
+    setShowForm(true);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    const editId = new URLSearchParams(window.location.search).get('edit');
+    const params = new URLSearchParams(window.location.search);
+    const editId = params.get('edit');
+    const isNew = params.get('new');
+
+    if (isNew === '1') {
+      handleOpenNew();
+      return;
+    }
+
     if (!editId) return;
 
     fetch(`/api/admin/blogs/?id=${encodeURIComponent(editId)}`)
@@ -139,11 +158,11 @@ export default function BlogsAdminPage() {
 
   const resetForm = () => {
     setEditingId(null);
-    setFormData({ 
-      title: '', slug: '', excerpt: '', content: '', image_url: '',
-      author_slug: 'dr-gurinderjit-singh',
-      meta_title: '', meta_description: '', meta_keywords: '', meta_schema: '', is_published: true
-    });
+    setShowForm(false);
+    setFormData(INITIAL_FORM_DATA);
+    if (typeof window !== 'undefined' && window.location.search) {
+      window.history.replaceState(null, '', '/admin/blogs');
+    }
   };
 
   return (
@@ -160,18 +179,28 @@ export default function BlogsAdminPage() {
           >
             <FaListUl aria-hidden="true" /> All Blogs
           </Link>
-          {editingId && (
-            <button 
+          {showForm ? (
+            <button
+              type="button"
               onClick={resetForm}
-              className="flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white px-6 py-3 rounded-2xl transition-all font-bold text-xs uppercase tracking-widest border border-slate-900 shadow-lg shadow-slate-900/10"
+              className="flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white px-6 py-3 rounded-2xl transition-all font-bold text-xs uppercase tracking-widest border border-slate-900 shadow-lg shadow-slate-900/10 cursor-pointer"
             >
-              <FaTimes /> Cancel Editing
+              <FaTimes aria-hidden="true" /> {editingId ? 'Cancel Editing' : 'Close Form'}
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={handleOpenNew}
+              className="flex items-center gap-2 bg-[#EA6490] hover:bg-[#d4547a] text-white px-6 py-3 rounded-2xl transition-all font-bold text-xs uppercase tracking-widest shadow-lg shadow-[#EA6490]/20 cursor-pointer"
+            >
+              <FaPlus aria-hidden="true" /> Add New Blog
             </button>
           )}
         </div>
       </div>
       
-      {/* Form Section */}
+      {/* Form Section (shown only when adding new or editing) */}
+      {showForm && (
       <div className="bg-white p-6 sm:p-10 rounded-[2.5rem] shadow-sm border border-slate-100 mb-12 transition-all hover:shadow-xl hover:shadow-slate-100">
         <h2 className="text-xl font-bold mb-10 text-slate-800 flex items-center gap-3">
           <span className="w-2 h-8 bg-[#EA6490] rounded-full"></span>
@@ -381,15 +410,25 @@ export default function BlogsAdminPage() {
                 {formData.is_published ? 'Published' : 'Draft'}
               </span>
             </div>
-            <button 
-              type="submit" 
-              className="w-full sm:w-auto bg-[#EA6490] hover:bg-[#d4547a] text-white font-black px-12 py-5 rounded-2xl transition-all shadow-lg shadow-[#EA6490]/20 active:scale-[0.98] uppercase tracking-widest text-sm"
-            >
-              {editingId ? 'Update Masterpiece' : 'Save Story'}
-            </button>
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={resetForm}
+                className="w-full sm:w-auto bg-slate-100 hover:bg-slate-200 text-slate-700 font-black px-8 py-5 rounded-2xl transition-all uppercase tracking-widest text-sm cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button 
+                type="submit" 
+                className="w-full sm:w-auto bg-[#EA6490] hover:bg-[#d4547a] text-white font-black px-12 py-5 rounded-2xl transition-all shadow-lg shadow-[#EA6490]/20 active:scale-[0.98] uppercase tracking-widest text-sm cursor-pointer"
+              >
+                {editingId ? 'Update Masterpiece' : 'Save Story'}
+              </button>
+            </div>
           </div>
         </form>
       </div>
+      )}
 
       {/* List Section */}
       <AdminBlogsList

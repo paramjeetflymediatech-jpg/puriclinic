@@ -1,9 +1,10 @@
 'use client';
-import { useEffect, useState } from 'react';
-import { FaEdit, FaTrash, FaPlus, FaTimes, FaUpload, FaStethoscope, FaTags, FaInfoCircle, FaImages, FaEye } from 'react-icons/fa';
+import { useEffect, useState, useCallback } from 'react';
+import { FaEdit, FaTrash, FaPlus, FaTimes, FaUpload, FaStethoscope, FaTags, FaInfoCircle, FaImages, FaEye, FaSearch } from 'react-icons/fa';
 import Link from 'next/link';
 import Image from 'next/image';
 import Swal from '@/lib/swal';
+import AdminPagination from '@/components/Admin/AdminPagination';
 
 export default function ServicesAdminPage() {
   const [services, setServices] = useState([]);
@@ -11,6 +12,14 @@ export default function ServicesAdminPage() {
   const [loading, setLoading] = useState(true);
   const [uploading, setUploading] = useState(false);
   const [editingId, setEditingId] = useState(null);
+
+  const [page, setPage] = useState(1);
+  const [limit, setLimit] = useState(10);
+  const [total, setTotal] = useState(0);
+  const [totalPages, setTotalPages] = useState(1);
+  const [searchInput, setSearchInput] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
+  const [categoryFilter, setCategoryFilter] = useState('all');
 
   // form state
   const [formData, setFormData] = useState({
@@ -29,24 +38,47 @@ export default function ServicesAdminPage() {
     gallery_images: []
   });
 
-  const fetchData = async () => {
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(searchInput.trim());
+      setPage(1);
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [searchInput]);
+
+  useEffect(() => {
+    fetch('/api/admin/categories')
+      .then((res) => res.json())
+      .then((catData) => setCategories(catData.categories || []))
+      .catch((err) => console.error(err));
+  }, []);
+
+  const fetchData = useCallback(async () => {
+    setLoading(true);
     try {
-      const [srvRes, catRes] = await Promise.all([
-        fetch('/api/admin/services'),
-        fetch('/api/admin/categories')
-      ]);
+      const params = new URLSearchParams({
+        page: String(page),
+        limit: String(limit),
+      });
+      if (debouncedSearch) params.set('search', debouncedSearch);
+      if (categoryFilter !== 'all') params.set('category', categoryFilter);
+
+      const srvRes = await fetch(`/api/admin/services?${params.toString()}`);
       const srvData = await srvRes.json();
-      const catData = await catRes.json();
       setServices(srvData.services || []);
-      setCategories(catData.categories || []);
-      setLoading(false);
+      setTotal(srvData.total ?? 0);
+      setTotalPages(srvData.totalPages ?? 1);
+      if (srvData.page && srvData.page !== page) {
+        setPage(srvData.page);
+      }
     } catch (err) {
       console.error(err);
+    } finally {
       setLoading(false);
     }
-  };
+  }, [page, limit, debouncedSearch, categoryFilter]);
 
-  useEffect(() => { fetchData(); }, []);
+  useEffect(() => { fetchData(); }, [fetchData]);
 
   const handleFileUpload = async (e, type = 'main') => {
     const file = e.target.files[0];
@@ -153,7 +185,11 @@ export default function ServicesAdminPage() {
             timer: 2000,
             showConfirmButton: false
           });
-          fetchData();
+          if (services.length === 1 && page > 1) {
+            setPage((p) => p - 1);
+          } else {
+            fetchData();
+          }
         }
       } catch (err) {
         console.error(err);
@@ -581,11 +617,95 @@ export default function ServicesAdminPage() {
 
       {/* List Section */}
       <div className="bg-white rounded-[2.5rem] shadow-sm border border-slate-100 overflow-hidden mb-20 transition-all hover:shadow-xl hover:shadow-slate-100">
-        <div className="p-8 border-b border-slate-50">
-           <h2 className="text-xl font-bold text-slate-800 flex items-center gap-3">
-             <span className="w-2 h-8 bg-[#EA6490] rounded-full"></span>
-             Service Catalog
-           </h2>
+        <div className="p-6 sm:p-8 border-b border-slate-100 space-y-6">
+          <div className="flex items-center justify-between flex-wrap gap-4">
+            <h2 className="text-xl font-bold text-slate-800 flex items-center gap-3">
+              <span className="w-2 h-8 bg-[#EA6490] rounded-full"></span>
+              Service Catalog
+            </h2>
+            <span className="text-[10px] font-black uppercase tracking-widest text-slate-400 bg-slate-50 px-3 py-1.5 rounded-full border border-slate-100">
+              Total: {total}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 items-center">
+            <search className="lg:col-span-6 relative">
+              <label htmlFor="admin-services-search" className="sr-only">
+                Search services by name, slug, or description
+              </label>
+              <FaSearch
+                className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
+                size={14}
+                aria-hidden="true"
+              />
+              <input
+                id="admin-services-search"
+                type="search"
+                value={searchInput}
+                onChange={(e) => setSearchInput(e.target.value)}
+                placeholder="Search by service name, slug, or description..."
+                className="w-full pl-11 pr-10 py-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-[#EA6490] focus:ring-4 focus:ring-[#EA6490]/10 outline-none text-sm font-semibold text-slate-700 placeholder:text-slate-400 transition-all"
+              />
+              {searchInput && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchInput('');
+                    setDebouncedSearch('');
+                    setPage(1);
+                  }}
+                  aria-label="Clear search"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 text-slate-400 hover:text-slate-700 rounded-lg transition-colors"
+                >
+                  <FaTimes size={13} aria-hidden="true" />
+                </button>
+              )}
+            </search>
+
+            <div className="lg:col-span-3">
+              <label htmlFor="admin-services-category" className="sr-only">
+                Filter by category
+              </label>
+              <select
+                id="admin-services-category"
+                value={categoryFilter}
+                onChange={(e) => {
+                  setCategoryFilter(e.target.value);
+                  setPage(1);
+                }}
+                className="w-full px-4 py-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-[#EA6490] outline-none text-sm font-bold text-slate-700 cursor-pointer"
+              >
+                <option value="all">All Categories</option>
+                <option value="skin">Skin Care</option>
+                <option value="hair">Hair Restoration</option>
+                {categories.map((cat) => (
+                  <option key={cat.id} value={cat.slug}>
+                    {cat.name}
+                  </option>
+                ))}
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <div className="lg:col-span-3">
+              <label htmlFor="admin-services-limit" className="sr-only">
+                Services per page
+              </label>
+              <select
+                id="admin-services-limit"
+                value={limit}
+                onChange={(e) => {
+                  setLimit(Number(e.target.value));
+                  setPage(1);
+                }}
+                className="w-full px-4 py-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-[#EA6490] outline-none text-sm font-bold text-slate-700 cursor-pointer"
+              >
+                <option value={10}>10 / page</option>
+                <option value={20}>20 / page</option>
+                <option value={50}>50 / page</option>
+              </select>
+            </div>
+          </div>
         </div>
         <div className="overflow-x-auto text-gray-800">
           <table className="w-full text-left border-collapse min-w-[900px]">
@@ -655,9 +775,14 @@ export default function ServicesAdminPage() {
             </tbody>
           </table>
         </div>
-        <div className="p-8 bg-slate-50/50 border-t border-slate-100 text-center">
-             <p className="text-[10px] font-black text-slate-300 uppercase tracking-widest">Puri Skin Clinic Service Registry</p>
-        </div>
+        <AdminPagination
+          page={page}
+          totalPages={totalPages}
+          total={total}
+          limit={limit}
+          onPageChange={setPage}
+          itemLabel="services"
+        />
       </div>
     </div>
   );

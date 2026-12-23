@@ -1,12 +1,22 @@
 import { NextResponse } from 'next/server';
 import { Contact } from '@/lib/models';
+import { buildSearchWhere, queryPaginated } from '@/lib/utils/pagination';
 
-export async function GET() {
+export async function GET(request) {
   try {
-    const contacts = await Contact.findAll({
-      order: [['createdAt', 'DESC']]
+    const { searchParams } = new URL(request.url);
+    const search = searchParams.get('search') || '';
+    const where = buildSearchWhere(search, ['name', 'phone', 'email', 'message']);
+
+    const payload = await queryPaginated({
+      model: Contact,
+      searchParams,
+      where,
+      dataKey: 'contacts',
+      defaultLimit: 9,
     });
-    return NextResponse.json({ contacts });
+
+    return NextResponse.json(payload);
   } catch (error) {
     console.error('Error fetching contacts:', error);
     return NextResponse.json(

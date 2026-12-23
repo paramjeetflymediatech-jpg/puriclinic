@@ -24,7 +24,7 @@ export default function AllAdminBlogsPage() {
         </div>
 
         <Link
-          href="/admin/blogs"
+          href="/admin/blogs?new=1"
           className="inline-flex items-center gap-2.5 bg-[#EA6490] hover:bg-[#d4547a] text-white px-7 py-4 rounded-2xl transition-all font-black text-xs uppercase tracking-widest shadow-lg shadow-[#EA6490]/20"
         >
           <FaPlus aria-hidden="true" />

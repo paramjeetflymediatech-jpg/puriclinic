@@ -1,12 +1,30 @@
 import { NextResponse } from 'next/server';
 import { Service } from '@/lib/models';
 import { deletePhysicalFiles } from '@/lib/utils/fileStorage';
+import { buildSearchWhere, queryPaginated } from '@/lib/utils/pagination';
 
-export async function GET() {
+export async function GET(request) {
   try {
-    const data = await Service.findAll({ order: [['createdAt', 'DESC']] });
-    return NextResponse.json({ services: data });
+    const { searchParams } = new URL(request.url);
+    const search = searchParams.get('search') || '';
+    const category = (searchParams.get('category') || '').trim();
+
+    const where = buildSearchWhere(search, ['name', 'slug', 'description', 'tagline']);
+    if (category && category !== 'all') {
+      where.category = category;
+    }
+
+    const payload = await queryPaginated({
+      model: Service,
+      searchParams,
+      where,
+      dataKey: 'services',
+      defaultLimit: 10,
+    });
+
+    return NextResponse.json(payload);
   } catch (error) {
+    console.error('Error fetching services:', error);
     return NextResponse.json({ error: 'Failed to fetch services' }, { status: 500 });
   }
 }

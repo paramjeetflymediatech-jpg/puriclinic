@@ -1,14 +1,24 @@
 'use client';
-import { useEffect, useState } from 'react';
-import { FaEdit, FaTrash, FaPlus, FaTimes, FaUpload, FaAward, FaFilter, FaFilm, FaImage, FaCheckCircle, FaProjectDiagram } from 'react-icons/fa';
+import { useEffect, useState, useCallback } from 'react';
+import { FaEdit, FaTrash, FaTimes, FaUpload, FaFilter, FaFilm, FaImage, FaCheckCircle, FaProjectDiagram, FaSearch } from 'react-icons/fa';
 import Image from 'next/image';
 import Swal from '@/lib/swal';
+import AdminPagination from '@/components/Admin/AdminPagination';
 
 export default function SuccessStoriesAdminPage() {
   const [stories, setStories] = useState([]);
   const [loading, setLoading] = useState(true);
   const [uploading, setUploading] = useState(false);
   const [editingId, setEditingId] = useState(null);
+
+  const [page, setPage] = useState(1);
+  const [limit, setLimit] = useState(10);
+  const [total, setTotal] = useState(0);
+  const [totalPages, setTotalPages] = useState(1);
+  const [searchInput, setSearchInput] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
+  const [categoryFilter, setCategoryFilter] = useState('all');
+  const [mediaTypeFilter, setMediaTypeFilter] = useState('all');
 
   // form state
   const [formData, setFormData] = useState({
@@ -19,19 +29,41 @@ export default function SuccessStoriesAdminPage() {
     is_active: true
   });
 
-  const fetchStories = async () => {
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(searchInput.trim());
+      setPage(1);
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [searchInput]);
+
+  const fetchStories = useCallback(async () => {
+    setLoading(true);
     try {
-      const res = await fetch('/api/admin/success-stories');
+      const params = new URLSearchParams({
+        page: String(page),
+        limit: String(limit),
+      });
+      if (debouncedSearch) params.set('search', debouncedSearch);
+      if (categoryFilter !== 'all') params.set('category', categoryFilter);
+      if (mediaTypeFilter !== 'all') params.set('media_type', mediaTypeFilter);
+
+      const res = await fetch(`/api/admin/success-stories?${params.toString()}`);
       const data = await res.json();
       setStories(data.successStories || []);
-      setLoading(false);
+      setTotal(data.total ?? 0);
+      setTotalPages(data.totalPages ?? 1);
+      if (data.page && data.page !== page) {
+        setPage(data.page);
+      }
     } catch (err) {
       console.error(err);
+    } finally {
       setLoading(false);
     }
-  };
+  }, [page, limit, debouncedSearch, categoryFilter, mediaTypeFilter]);
 
-  useEffect(() => { fetchStories(); }, []);
+  useEffect(() => { fetchStories(); }, [fetchStories]);
 
   const handleFileUpload = async (e) => {
     const file = e.target.files[0];
@@ -127,7 +159,11 @@ export default function SuccessStoriesAdminPage() {
             timer: 2000,
             showConfirmButton: false
           });
-          fetchStories();
+          if (stories.length === 1 && page > 1) {
+            setPage((p) => p - 1);
+          } else {
+            fetchStories();
+          }
         }
       } catch (err) {
         console.error(err);
@@ -304,11 +340,110 @@ export default function SuccessStoriesAdminPage() {
 
       {/* List Section */}
       <div className="bg-white rounded-[2.5rem] shadow-sm border border-slate-100 overflow-hidden mb-20 transition-all hover:shadow-xl hover:shadow-slate-100 text-gray-800">
-        <div className="p-8 border-b border-slate-50">
-           <h2 className="text-xl font-bold text-slate-800 flex items-center gap-3">
-             <span className="w-2 h-8 bg-[#4CA6AE] rounded-full"></span>
-             Transformation Atlas
-           </h2>
+        <div className="p-6 sm:p-8 border-b border-slate-100 space-y-6">
+          <div className="flex items-center justify-between flex-wrap gap-4">
+            <h2 className="text-xl font-bold text-slate-800 flex items-center gap-3">
+              <span className="w-2 h-8 bg-[#4CA6AE] rounded-full"></span>
+              Transformation Atlas
+            </h2>
+            <span className="text-[10px] font-black uppercase tracking-widest text-slate-400 bg-slate-50 px-3 py-1.5 rounded-full border border-slate-100">
+              Total: {total}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 items-center">
+            <search className="lg:col-span-5 relative">
+              <label htmlFor="admin-stories-search" className="sr-only">
+                Search success stories by title or category
+              </label>
+              <FaSearch
+                className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
+                size={14}
+                aria-hidden="true"
+              />
+              <input
+                id="admin-stories-search"
+                type="search"
+                value={searchInput}
+                onChange={(e) => setSearchInput(e.target.value)}
+                placeholder="Search by title or category..."
+                className="w-full pl-11 pr-10 py-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-[#4CA6AE] focus:ring-4 focus:ring-[#4CA6AE]/10 outline-none text-sm font-semibold text-slate-700 placeholder:text-slate-400 transition-all"
+              />
+              {searchInput && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchInput('');
+                    setDebouncedSearch('');
+                    setPage(1);
+                  }}
+                  aria-label="Clear search"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 text-slate-400 hover:text-slate-700 rounded-lg transition-colors"
+                >
+                  <FaTimes size={13} aria-hidden="true" />
+                </button>
+              )}
+            </search>
+
+            <div className="lg:col-span-3">
+              <label htmlFor="admin-stories-category" className="sr-only">
+                Filter by category
+              </label>
+              <select
+                id="admin-stories-category"
+                value={categoryFilter}
+                onChange={(e) => {
+                  setCategoryFilter(e.target.value);
+                  setPage(1);
+                }}
+                className="w-full px-4 py-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-[#4CA6AE] outline-none text-sm font-bold text-slate-700 cursor-pointer"
+              >
+                <option value="all">All Categories</option>
+                <option value="skin">Skin Treatment</option>
+                <option value="hair">Hair Restoration</option>
+                <option value="laser">Laser Treatment</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <div className="lg:col-span-2">
+              <label htmlFor="admin-stories-media" className="sr-only">
+                Filter by media type
+              </label>
+              <select
+                id="admin-stories-media"
+                value={mediaTypeFilter}
+                onChange={(e) => {
+                  setMediaTypeFilter(e.target.value);
+                  setPage(1);
+                }}
+                className="w-full px-4 py-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-[#4CA6AE] outline-none text-sm font-bold text-slate-700 cursor-pointer"
+              >
+                <option value="all">All Media</option>
+                <option value="image">Photo</option>
+                <option value="video">Video</option>
+              </select>
+            </div>
+
+            <div className="lg:col-span-2">
+              <label htmlFor="admin-stories-limit" className="sr-only">
+                Items per page
+              </label>
+              <select
+                id="admin-stories-limit"
+                value={limit}
+                onChange={(e) => {
+                  setLimit(Number(e.target.value));
+                  setPage(1);
+                }}
+                className="w-full px-4 py-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-[#4CA6AE] outline-none text-sm font-bold text-slate-700 cursor-pointer"
+              >
+                <option value={10}>10 / page</option>
+                <option value={20}>20 / page</option>
+                <option value={50}>50 / page</option>
+              </select>
+            </div>
+          </div>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse min-w-[900px]">
@@ -383,9 +518,14 @@ export default function SuccessStoriesAdminPage() {
             </tbody>
           </table>
         </div>
-        <div className="p-8 bg-slate-50/50 border-t border-slate-100 text-center">
-             <p className="text-[10px] font-black text-slate-300 uppercase tracking-widest">Puri Skin Clinic Transformation Catalog</p>
-        </div>
+        <AdminPagination
+          page={page}
+          totalPages={totalPages}
+          total={total}
+          limit={limit}
+          onPageChange={setPage}
+          itemLabel="stories"
+        />
       </div>
     </div>
   );

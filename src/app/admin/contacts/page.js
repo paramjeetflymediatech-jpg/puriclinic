@@ -1,8 +1,9 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { FaTrash, FaEnvelope, FaUser, FaPhone, FaCalendarAlt, FaEye, FaTimes, FaInbox } from 'react-icons/fa';
+import { useEffect, useState, useCallback } from 'react';
+import { FaTrash, FaEnvelope, FaUser, FaPhone, FaCalendarAlt, FaTimes, FaInbox, FaSearch } from 'react-icons/fa';
 import Swal from '@/lib/swal';
+import AdminPagination from '@/components/Admin/AdminPagination';
 
 export default function ContactsAdminPage() {
   const [contacts, setContacts] = useState([]);
@@ -10,21 +11,48 @@ export default function ContactsAdminPage() {
   const [selectedContact, setSelectedContact] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const fetchContacts = async () => {
+  const [page, setPage] = useState(1);
+  const [limit, setLimit] = useState(9);
+  const [total, setTotal] = useState(0);
+  const [totalPages, setTotalPages] = useState(1);
+  const [searchInput, setSearchInput] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(searchInput.trim());
+      setPage(1);
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [searchInput]);
+
+  const fetchContacts = useCallback(async () => {
+    setLoading(true);
     try {
-      const res = await fetch('/api/admin/contacts');
+      const params = new URLSearchParams({
+        page: String(page),
+        limit: String(limit),
+      });
+      if (debouncedSearch) params.set('search', debouncedSearch);
+
+      const res = await fetch(`/api/admin/contacts?${params.toString()}`);
       const data = await res.json();
       setContacts(data.contacts || []);
-      setLoading(false);
+      setTotal(data.total ?? 0);
+      setTotalPages(data.totalPages ?? 1);
+      if (data.page && data.page !== page) {
+        setPage(data.page);
+      }
     } catch (err) {
       console.error(err);
+    } finally {
       setLoading(false);
     }
-  };
+  }, [page, limit, debouncedSearch]);
 
   useEffect(() => {
     fetchContacts();
-  }, []);
+  }, [fetchContacts]);
 
   const handleDelete = async (id) => {
     const result = await Swal.fire({
@@ -47,7 +75,11 @@ export default function ContactsAdminPage() {
             timer: 2000,
             showConfirmButton: false
           });
-          fetchContacts();
+          if (contacts.length === 1 && page > 1) {
+            setPage((p) => p - 1);
+          } else {
+            fetchContacts();
+          }
           if (selectedContact?.id === id) {
             setIsModalOpen(false);
             setSelectedContact(null);
@@ -93,9 +125,64 @@ export default function ContactsAdminPage() {
             <FaInbox size={20} />
           </div>
           <div>
-            <div className="text-2xl font-black text-slate-900 leading-none">{contacts.length}</div>
+            <div className="text-2xl font-black text-slate-900 leading-none">{total}</div>
             <div className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-1">Total Messages</div>
           </div>
+        </div>
+      </div>
+
+      {/* Search & Page Size Toolbar */}
+      <div className="bg-white rounded-[2rem] shadow-sm border border-slate-100 p-4 sm:p-6 mb-8 flex flex-col sm:flex-row gap-4 items-stretch sm:items-center justify-between">
+        <search className="relative flex-1">
+          <label htmlFor="admin-contacts-search" className="sr-only">
+            Search inquiries by name, phone, email, or message
+          </label>
+          <FaSearch
+            className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
+            size={14}
+            aria-hidden="true"
+          />
+          <input
+            id="admin-contacts-search"
+            type="search"
+            value={searchInput}
+            onChange={(e) => setSearchInput(e.target.value)}
+            placeholder="Search by name, phone, email, or message..."
+            className="w-full pl-11 pr-10 py-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-[#4CA6AE] focus:ring-4 focus:ring-[#4CA6AE]/10 outline-none text-sm font-semibold text-slate-700 placeholder:text-slate-400 transition-all"
+          />
+          {searchInput && (
+            <button
+              type="button"
+              onClick={() => {
+                setSearchInput('');
+                setDebouncedSearch('');
+                setPage(1);
+              }}
+              aria-label="Clear search"
+              className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 text-slate-400 hover:text-slate-700 rounded-lg transition-colors"
+            >
+              <FaTimes size={13} aria-hidden="true" />
+            </button>
+          )}
+        </search>
+
+        <div className="sm:w-44">
+          <label htmlFor="admin-contacts-limit" className="sr-only">
+            Inquiries per page
+          </label>
+          <select
+            id="admin-contacts-limit"
+            value={limit}
+            onChange={(e) => {
+              setLimit(Number(e.target.value));
+              setPage(1);
+            }}
+            className="w-full px-4 py-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-[#4CA6AE] outline-none text-sm font-bold text-slate-700 cursor-pointer"
+          >
+            <option value={9}>9 / page</option>
+            <option value={18}>18 / page</option>
+            <option value={36}>36 / page</option>
+          </select>
         </div>
       </div>
 
@@ -109,11 +196,18 @@ export default function ContactsAdminPage() {
           <div className="w-20 h-20 bg-slate-50 rounded-3xl flex items-center justify-center text-slate-200 mx-auto mb-6">
             <FaEnvelope size={40} />
           </div>
-          <h3 className="text-xl font-bold text-slate-800 mb-2">No Inquiries Yet</h3>
-          <p className="text-slate-500">When clients contact you, their messages will appear here.</p>
+          <h3 className="text-xl font-bold text-slate-800 mb-2">
+            {debouncedSearch ? 'No Matching Inquiries' : 'No Inquiries Yet'}
+          </h3>
+          <p className="text-slate-500">
+            {debouncedSearch
+              ? 'Try adjusting your search query.'
+              : 'When clients contact you, their messages will appear here.'}
+          </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="space-y-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {contacts.map((contact) => (
             <div 
               key={contact.id} 
@@ -173,6 +267,19 @@ export default function ContactsAdminPage() {
               </button>
             </div>
           ))}
+          </div>
+
+          <div className="bg-white rounded-[2rem] shadow-sm border border-slate-100 overflow-hidden">
+            <AdminPagination
+              page={page}
+              totalPages={totalPages}
+              total={total}
+              limit={limit}
+              onPageChange={setPage}
+              itemLabel="inquiries"
+              className="border-t-0"
+            />
+          </div>
         </div>
       )}
 

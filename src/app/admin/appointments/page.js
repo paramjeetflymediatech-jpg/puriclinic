@@ -1,16 +1,55 @@
 'use client';
-import { useEffect, useState } from 'react';
-import { FaCalendarCheck, FaClock, FaUser, FaPhone, FaStethoscope } from 'react-icons/fa';
+import { useEffect, useState, useCallback } from 'react';
+import { FaClock, FaUser, FaPhone, FaStethoscope, FaSearch, FaTimes } from 'react-icons/fa';
+import AdminPagination from '@/components/Admin/AdminPagination';
 
 export default function AppointmentsPage() {
   const [appointments, setAppointments] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [page, setPage] = useState(1);
+  const [limit, setLimit] = useState(10);
+  const [total, setTotal] = useState(0);
+  const [totalPages, setTotalPages] = useState(1);
+  const [searchInput, setSearchInput] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
+  const [statusFilter, setStatusFilter] = useState('all');
 
   useEffect(() => {
-    fetch('/api/admin/appointments')
-      .then(res => res.json())
-      .then(data => { setAppointments(data.appointments || []); setLoading(false); });
-  }, []);
+    const timer = setTimeout(() => {
+      setDebouncedSearch(searchInput.trim());
+      setPage(1);
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [searchInput]);
+
+  const fetchAppointments = useCallback(async () => {
+    setLoading(true);
+    try {
+      const params = new URLSearchParams({
+        page: String(page),
+        limit: String(limit),
+      });
+      if (debouncedSearch) params.set('search', debouncedSearch);
+      if (statusFilter !== 'all') params.set('status', statusFilter);
+
+      const res = await fetch(`/api/admin/appointments?${params.toString()}`);
+      const data = await res.json();
+      setAppointments(data.appointments || []);
+      setTotal(data.total ?? 0);
+      setTotalPages(data.totalPages ?? 1);
+      if (data.page && data.page !== page) {
+        setPage(data.page);
+      }
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setLoading(false);
+    }
+  }, [page, limit, debouncedSearch, statusFilter]);
+
+  useEffect(() => {
+    fetchAppointments();
+  }, [fetchAppointments]);
 
   return (
     <div className="p-4 sm:p-8 lg:p-12">
@@ -20,16 +59,92 @@ export default function AppointmentsPage() {
       </div>
 
       <div className="bg-white rounded-[2rem] shadow-sm border border-slate-100 overflow-hidden transition-all hover:shadow-xl hover:shadow-slate-100">
-        <div className="p-8 border-b border-slate-50 flex items-center justify-between flex-wrap gap-4">
-           <h2 className="text-xl font-bold text-slate-800 flex items-center gap-3">
-             <span className="w-2 h-8 bg-[#EA6490] rounded-full"></span>
-             Recent Sessions
-           </h2>
-           <div className="flex items-center gap-2">
+        <div className="p-6 sm:p-8 border-b border-slate-50 space-y-6">
+          <div className="flex items-center justify-between flex-wrap gap-4">
+            <h2 className="text-xl font-bold text-slate-800 flex items-center gap-3">
+              <span className="w-2 h-8 bg-[#EA6490] rounded-full"></span>
+              Recent Sessions
+            </h2>
+            <div className="flex items-center gap-2">
               <span className="text-[10px] font-black uppercase tracking-widest text-slate-400 bg-slate-50 px-3 py-1 rounded-full border border-slate-100">
-                Total: {appointments.length}
+                Total: {total}
               </span>
-           </div>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 items-center">
+            <search className="lg:col-span-6 relative">
+              <label htmlFor="admin-appointments-search" className="sr-only">
+                Search appointments by name, phone, email, or service
+              </label>
+              <FaSearch
+                className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
+                size={14}
+                aria-hidden="true"
+              />
+              <input
+                id="admin-appointments-search"
+                type="search"
+                value={searchInput}
+                onChange={(e) => setSearchInput(e.target.value)}
+                placeholder="Search by patient, phone, email, or service..."
+                className="w-full pl-11 pr-10 py-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-[#EA6490] focus:ring-4 focus:ring-[#EA6490]/10 outline-none text-sm font-semibold text-slate-700 placeholder:text-slate-400 transition-all"
+              />
+              {searchInput && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchInput('');
+                    setDebouncedSearch('');
+                    setPage(1);
+                  }}
+                  aria-label="Clear search"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 text-slate-400 hover:text-slate-700 rounded-lg transition-colors"
+                >
+                  <FaTimes size={13} aria-hidden="true" />
+                </button>
+              )}
+            </search>
+
+            <div className="lg:col-span-3">
+              <label htmlFor="admin-appointments-status" className="sr-only">
+                Filter by status
+              </label>
+              <select
+                id="admin-appointments-status"
+                value={statusFilter}
+                onChange={(e) => {
+                  setStatusFilter(e.target.value);
+                  setPage(1);
+                }}
+                className="w-full px-4 py-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-[#EA6490] outline-none text-sm font-bold text-slate-700 cursor-pointer"
+              >
+                <option value="all">All Statuses</option>
+                <option value="pending">Pending</option>
+                <option value="confirmed">Confirmed</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+            </div>
+
+            <div className="lg:col-span-3">
+              <label htmlFor="admin-appointments-limit" className="sr-only">
+                Appointments per page
+              </label>
+              <select
+                id="admin-appointments-limit"
+                value={limit}
+                onChange={(e) => {
+                  setLimit(Number(e.target.value));
+                  setPage(1);
+                }}
+                className="w-full px-4 py-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-[#EA6490] outline-none text-sm font-bold text-slate-700 cursor-pointer"
+              >
+                <option value={10}>10 / page</option>
+                <option value={20}>20 / page</option>
+                <option value={50}>50 / page</option>
+              </select>
+            </div>
+          </div>
         </div>
 
         {/* Mobile Card View */}
@@ -150,9 +265,14 @@ export default function AppointmentsPage() {
           </table>
         </div>
         
-        <div className="p-6 bg-slate-50/50 border-t border-slate-100 flex items-center justify-center">
-            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">End of results</p>
-        </div>
+        <AdminPagination
+          page={page}
+          totalPages={totalPages}
+          total={total}
+          limit={limit}
+          onPageChange={setPage}
+          itemLabel="appointments"
+        />
       </div>
     </div>
   );
