@@ -56,8 +56,47 @@ export default function LaserHairRemovalClient() {
                 Having hair where you do not want it can be a nuisance to deal with. Most men and women opt for solutions such as waxing, plucking, hair removal creams, and various other methods. However, it is essential to note that none of these options offers a permanent solution to your trouble. The hair grows back almost immediately.
               </p>
               <p>
-                With the help of laser hair removal treatment, you can make sure to not only reduce the intensity of body hair but also ensure that you are able to permanently remove the body hair. One can opt for laser hair removal anywhere they want on the body. With the help of experts at Puri Skin Clinic, you can make certain that you are able to undergo the possibility of laser hair removal and receive treatment.
+                With the help of laser hair removal treatment, you can make sure to not only reduce the intensity of body hair but also ensure long-term hair reduction across targeted areas. With the help of experts at Puri Skin Clinic, you can undergo safe dermatologist-supervised laser hair removal in Ludhiana.
               </p>
+            </div>
+
+            {/* Quick Price Guidance & Top Booking CTA */}
+            <div className="p-6 rounded-3xl bg-slate-50 border border-slate-200/80 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="text-xs font-black uppercase tracking-widest text-[#4CA6AE]">
+                  Approximate Session Pricing (Ludhiana)
+                </p>
+                <span className="text-xs font-bold text-slate-500">6–8 Sessions Typical</span>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+                <div className="bg-white p-3.5 rounded-2xl border border-slate-100">
+                  <div className="font-bold text-slate-900">Face / Small Area</div>
+                  <div className="text-[#EA6490] font-black">~₹4,000 / session</div>
+                </div>
+                <div className="bg-white p-3.5 rounded-2xl border border-slate-100">
+                  <div className="font-bold text-slate-900">Arms / Legs / Back</div>
+                  <div className="text-[#EA6490] font-black">~₹10,000 / session</div>
+                </div>
+                <div className="bg-white p-3.5 rounded-2xl border border-slate-100">
+                  <div className="font-bold text-slate-900">Full Body</div>
+                  <div className="text-[#EA6490] font-black">~₹20,000 / session</div>
+                </div>
+              </div>
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <Link
+                  href="/book-appointment/"
+                  className="inline-flex items-center gap-2 bg-[#EA6490] text-white px-6 py-3 rounded-full font-bold text-xs uppercase tracking-wider hover:bg-slate-900 transition-all shadow-md"
+                >
+                  <span>Book Consultation</span>
+                  <FaArrowRight size={11} aria-hidden="true" />
+                </Link>
+                <a
+                  href="tel:+919876170054"
+                  className="inline-flex items-center gap-2 bg-white border border-slate-200 text-slate-800 px-5 py-3 rounded-full font-bold text-xs uppercase tracking-wider hover:border-[#EA6490] transition-all"
+                >
+                  Call +91-9876170054
+                </a>
+              </div>
             </div>
           </div>
         </section>

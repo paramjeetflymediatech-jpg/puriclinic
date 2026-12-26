@@ -1,9 +1,37 @@
 // Root Layout for Puri Skin Clinic
 import './globals.css';
-import Script from 'next/script';
+import { Nunito_Sans, Playfair_Display, Lora, Cormorant_Garamond } from 'next/font/google';
 export const dynamic = 'force-dynamic';
 import { getGlobalSchema, getGlobalScripts } from '../lib/seo';
 import { HeaderConditional, FooterConditional } from '@/components/ConditionalLayout/ConditionalLayout';
+
+const nunitoSans = Nunito_Sans({
+  subsets: ['latin'],
+  weight: ['300', '400', '600', '700', '800', '900'],
+  variable: '--font-nunito-sans',
+  display: 'swap',
+});
+
+const playfairDisplay = Playfair_Display({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-playfair',
+  display: 'swap',
+});
+
+const lora = Lora({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-lora',
+  display: 'swap',
+});
+
+const cormorantGaramond = Cormorant_Garamond({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700'],
+  variable: '--font-cormorant',
+  display: 'swap',
+});
 
 function parseHeadHTML(html) {
   if (!html) return [];
@@ -60,16 +88,12 @@ export default async function RootLayout({ children }) {
   ]);
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${nunitoSans.variable} ${playfairDisplay.variable} ${lora.variable} ${cormorantGaramond.variable}`}
+      suppressHydrationWarning
+    >
       <head>
-        {/* Google Fonts Preconnect and Stylesheet */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Lora:wght@400;500;600;700&family=Nunito+Sans:wght@300;400;600;700;800;900&family=Playfair+Display:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
-
         {/* Parsed global headScripts rendered directly inside head */}
         {parseHeadHTML(scripts.headScripts).map((tag, idx) => {
           const { tagName, attributes, content } = tag;
@@ -147,7 +171,7 @@ export default async function RootLayout({ children }) {
                 (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
                 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
                 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-                'https://www.googletagmanager.com/gtag/js?id='+i+dl;f.parentNode.insertBefore(j,f);
+                'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
                 })(window,document,'script','dataLayer','${scripts.gtmId}');
               `
             }}

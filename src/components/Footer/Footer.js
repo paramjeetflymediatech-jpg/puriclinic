@@ -42,7 +42,7 @@ const Footer = () => {
                 dermatological care, offering expert solutions in{' '}
                 <strong>skin treatments</strong>,{' '}
                 <strong>hair restoration</strong>, and{' '}
-                <strong>vitiligo cure</strong>.
+                <strong>vitiligo care</strong>.
               </p>
             </div>
 
@@ -58,11 +58,12 @@ const Footer = () => {
                 {[
                   { name: 'About Us', link: '/about-us/' },
                   { name: 'Best Skin Doctor in Ludhiana', link: '/best-skin-doctor-in-ludhiana/' },
+                  { name: 'Doctors', link: '/doctors/' },
                   { name: 'Services', link: '/services/' },
                   { name: 'Blogs', link: '/blogs/' },
                   { name: 'Gallery', link: '/gallery/' },
-                  { name: 'Videos', link: '/videos/' },
                   { name: 'Contact Us', link: '/contact-us/' },
+                  { name: 'Privacy Policy', link: '/privacy-policy/' },
                 ].map((item) => (
                   <li key={item.name}>
                     <Link

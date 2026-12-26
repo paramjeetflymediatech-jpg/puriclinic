@@ -4,14 +4,15 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { FaUserMd, FaChevronRight, FaPlus, FaCalendarCheck, FaCheckCircle } from 'react-icons/fa';
 
-export default function DoctorsClient() {
-  const [doctors, setDoctors] = useState([]);
-  const [loading, setLoading] = useState(true);
+export default function DoctorsClient({ initialDoctors = [] }) {
+  const [doctors, setDoctors] = useState(initialDoctors);
+  const [loading, setLoading] = useState(initialDoctors.length === 0);
 
   useEffect(() => {
+    if (initialDoctors.length > 0) return;
     const fetchDoctors = async () => {
       try {
-        const res = await fetch('/api/admin/doctors');
+        const res = await fetch('/api/doctors');
         const data = await res.json();
         setDoctors(data.doctors || []);
       } catch (err) {
@@ -21,9 +22,9 @@ export default function DoctorsClient() {
       }
     };
     fetchDoctors();
-  }, []);
+  }, [initialDoctors.length]);
 
-  if (loading) return (
+  if (loading && doctors.length === 0) return (
     <div className="min-h-screen bg-white flex items-center justify-center">
        <div className="w-12 h-12 border-4 border-[#EA6490] border-t-transparent rounded-full animate-spin"></div>
     </div>

@@ -225,11 +225,6 @@ export default async function BestSkinDoctorLudhianaPage() {
       postalCode: '141013',
       addressCountry: 'IN',
     },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '860',
-    },
     physician: [
       {
         '@type': 'Physician',

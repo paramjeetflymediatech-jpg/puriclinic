@@ -18,6 +18,7 @@ const PAGES = [
   { key: 'best-skin-doctor-in-ludhiana', label: 'Best Skin Doctor in Ludhiana' },
   { key: 'contact-us', label: 'Contact Us' },
   { key: 'book-appointment', label: 'Book Appointment' },
+  { key: 'privacy-policy', label: 'Privacy Policy' },
   { key: 'blogs', label: 'Blogs' },
   { key: 'success-stories', label: 'Success Stories' },
   { key: 'gallery', label: 'Gallery' },

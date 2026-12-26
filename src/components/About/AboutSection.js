@@ -12,7 +12,7 @@ const AboutSection = () => {
       {/* Background Image with subtle overlay — Desaturated to remove "red" tones */}
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-[0.12] grayscale brightness-[0.6]"
-        style={{ backgroundImage: "url('/bg-about-image.jpg')" }}
+        style={{ backgroundImage: "url('/bg-about-image1.jpg')" }}
       />
 
       {/* Top Cyan Glow (matching reference vignette) */}

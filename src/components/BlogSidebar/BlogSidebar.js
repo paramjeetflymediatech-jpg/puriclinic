@@ -1,25 +1,73 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import Swal from '@/lib/swal';
+import TurnstileWidget from '@/components/TurnstileWidget/TurnstileWidget';
 
-const BlogSidebar = ({ props }) => {
+const BlogSidebar = () => {
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
     email: '',
     message: ''
   });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState('');
+  const [turnstileResetKey, setTurnstileResetKey] = useState(0);
 
-  const handleSubmit = (e) => {
+  const hasTurnstile = Boolean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY);
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    Swal.fire({
-      icon: 'success',
-      title: 'Thank you!',
-      text: 'Your message has been sent successfully.',
-      confirmButtonColor: '#EA6490'
-    });
-    setFormData({ name: '', phone: '', email: '', message: '' });
+    if (hasTurnstile && !turnstileToken) {
+      Swal.fire({
+        icon: 'error',
+        title: 'Verification Required',
+        text: 'Please complete the security verification.',
+        confirmButtonColor: '#EA6490'
+      });
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...formData, turnstileToken }),
+      });
+      const data = await res.json();
+      if (res.ok) {
+        Swal.fire({
+          icon: 'success',
+          title: 'Thank you!',
+          text: 'Your message has been sent successfully.',
+          confirmButtonColor: '#EA6490'
+        });
+        setFormData({ name: '', phone: '', email: '', message: '' });
+      } else {
+        Swal.fire({
+          icon: 'error',
+          title: 'Failed to Send',
+          text: data.error || 'Something went wrong. Please try again.',
+          confirmButtonColor: '#EA6490'
+        });
+      }
+    } catch {
+      Swal.fire({
+        icon: 'error',
+        title: 'Failed to Send',
+        text: 'Network error. Please try again.',
+        confirmButtonColor: '#EA6490'
+      });
+    } finally {
+      setIsSubmitting(false);
+      if (hasTurnstile) {
+        setTurnstileToken('');
+        setTurnstileResetKey((k) => k + 1);
+      }
+    }
   };
 
   const handleChange = (e) => {
@@ -103,12 +151,25 @@ const BlogSidebar = ({ props }) => {
               required
             ></textarea>
           </div>
+          <TurnstileWidget
+            onVerify={setTurnstileToken}
+            onExpire={() => setTurnstileToken('')}
+            onError={() => setTurnstileToken('')}
+            resetKey={turnstileResetKey}
+          />
           <button
             type="submit"
-            className="w-full bg-slate-900 text-white font-black uppercase tracking-wider text-[11px] rounded-xl py-3 hover:bg-[#EA6490] transition-all duration-300 shadow-lg shadow-slate-900/10 active:scale-[0.99] mt-2 cursor-pointer"
+            disabled={isSubmitting}
+            className="w-full bg-slate-900 text-white font-black uppercase tracking-wider text-[11px] rounded-xl py-3 hover:bg-[#EA6490] transition-all duration-300 shadow-lg shadow-slate-900/10 active:scale-[0.99] mt-2 cursor-pointer disabled:opacity-60"
           >
-            Send Message Now
+            {isSubmitting ? 'Sending...' : 'Send Message Now'}
           </button>
+          <p className="text-[11px] text-center text-slate-500 pt-1">
+            By submitting, you agree to our{' '}
+            <Link href="/privacy-policy/" className="text-[#EA6490] underline font-semibold">
+              Privacy Policy
+            </Link>.
+          </p>
         </form>
       </div>
     </aside>

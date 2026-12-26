@@ -44,7 +44,7 @@ export default function FacialRejuvenationClient() {
           <div className="space-y-8 order-1 lg:order-2">
             <div className="space-y-4">
               <h1 className="text-3xl md:text-[45px] font-bold text-slate-900 leading-[1.2]" style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif" }}>
-                Enhance Your Skin with <br /><span className="text-[#EA6490]">Facial Rejuvenation Surgery!</span>
+                Enhance Your Skin with <br /><span className="text-[#EA6490]">Facial Rejuvenation!</span>
               </h1>
               <div className="w-16 h-1 bg-[#EA6490] rounded-full"></div>
             </div>
@@ -54,7 +54,7 @@ export default function FacialRejuvenationClient() {
                 Having a <strong>dull face</strong> can lead to a lot of issues with self-confidence and self-esteem. One might find themselves shying away from social gatherings and get-togethers. This is particularly true when our society judges us on the basis of our appearance. Not having the right <strong>glow of one’s skin</strong> can thoroughly harm a person’s social standing effectively.
               </p>
               <p>
-                With the help of experts at <strong>Puri Skin Clinic</strong>, you can make certain that you are able to undergo a consultation and figure out the way you can enhance or address your specific skin-related issues. By undergoing a <strong>facial rejuvenation surgery in Ludhiana</strong>, you can make certain that you are able to address any and all concerns of your skin, including but not limited to <strong>acne scarring, hyperpigmentation, fine lines, and wrinkles</strong>.
+                With the help of experts at <strong>Puri Skin Clinic</strong>, you can make certain that you are able to undergo a consultation and figure out the way you can enhance or address your specific skin-related issues. By undergoing <strong>facial rejuvenation in Ludhiana</strong>, you can make certain that you are able to address any and all concerns of your skin, including but not limited to <strong>acne scarring, hyperpigmentation, fine lines, and wrinkles</strong>.
               </p>
               <p>
                 One can also <strong>enhance their skin texture</strong> as a result of this procedure. With Puri Skin Clinic, you can make certain that you are able to address any and all skin problems without any worries.
@@ -63,20 +63,20 @@ export default function FacialRejuvenationClient() {
           </div>
         </section>
 
-        {/* SECTION 2:What is Facial Rejuvenation Surgery?) */}
+        {/* SECTION 2: What is Facial Rejuvenation? */}
         <section className="py-10 border-t border-slate-100">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
             <div className="space-y-8">
               <div className="space-y-4">
                 <h2 className="text-3xl md:text-[45px] font-bold text-slate-900 leading-[1.2]" style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif" }}>
-                  What is <span className="text-[#EA6490]">Facial Rejuvenation Surgery?</span>
+                  What is <span className="text-[#EA6490]">Facial Rejuvenation?</span>
                 </h2>
                 <div className="w-16 h-1 bg-[#EA6490] rounded-full"></div>
               </div>
 
               <div className="space-y-6 text-black font-medium text-lg leading-[1.8]">
                 <p>
-                  Facial rejuvenation surgery encompasses a number of surgical and non-surgical procedures in their entirety. One can thoroughly and effectively ensure the possibility of undergoing these procedures to address several concerns of a tired, dull, and aging skin.
+                  Facial rejuvenation encompasses a range of non-surgical and aesthetic dermatology procedures, including threads, HIFU, microneedling, and skin boosters, tailored to address tired, dull, and aging skin.
                 </p>
                 <p>
                   From acne scarring to pigmentation, you can easily and effectively enhance the possibility of resolving any and all skin concerns. This range of procedures aims to ensure that one can thoroughly and effectively address problems such as fine lines, wrinkles, skin sagging, and volume loss without any complications.
@@ -103,18 +103,18 @@ export default function FacialRejuvenationClient() {
           </div>
         </section>
 
-        {/* SECTION 3: HOW SURGERY WORKS (CENTERED GRID) */}
+        {/* SECTION 3: HOW IT WORKS (CENTERED GRID) */}
         <section className="py-10 border-t border-slate-100">
           <div className="max-w-[1300px] mx-auto space-y-12">
             <div className="text-center space-y-6">
               <div className="space-y-4">
                 <h2 className="text-3xl md:text-[45px] font-bold text-slate-900 leading-[1.2]" style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif" }}>
-                  How Does <span className="text-[#EA6490]">Facial Rejuvenation Surgery Work?</span>
+                  How Does <span className="text-[#EA6490]">Facial Rejuvenation Work?</span>
                 </h2>
                 <div className="w-16 h-1 bg-[#EA6490] rounded-full mx-auto"></div>
               </div>
               <p className="text-black font-medium text-lg max-w-6xl mx-auto leading-relaxed">
-                Once one has been recommended to undergo a facial rejuvenation surgery procedure, it can be a daunting experience for several reasons. Perhaps one of the reasons why a person might hesitate is being unaware of the process itself. It is important to note that this procedure involves several other methods, including <strong>surgical as well as non-surgical treatment options</strong>.
+                Once you have been recommended a facial rejuvenation plan, understanding each step helps you feel confident. Our dermatologists combine targeted non-surgical and aesthetic procedures tailored to your skin type and goals.
               </p>
             </div>
 
@@ -218,7 +218,7 @@ export default function FacialRejuvenationClient() {
                 <div className="w-16 h-1 bg-[#EA6490] rounded-full mx-auto"></div>
               </div>
               <p className="text-black font-medium text-lg max-w-6xl mx-auto leading-relaxed">
-                If you have never thought of undergoing a facial rejuvenation surgery procedure before, it can seem intimidating in all regards. One might want to know and understand the different benefits one can gain from undergoing facial rejuvenation surgery in a thorough and effective manner. The following are some of the benefits you can attain by undergoing a facial rejuvenation surgery procedure:
+                Before starting a facial rejuvenation program, it helps to understand the key benefits of combining tailored skin boosters, energy-based tightening, and resurfacing procedures:
               </p>
             </div>
 
@@ -278,15 +278,15 @@ export default function FacialRejuvenationClient() {
           <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full translate-x-1/2 -translate-y-1/2 blur-3xl"></div>
           <div className="relative z-10 max-w-4xl mx-auto text-center space-y-10">
             <h2 className="text-3xl md:text-[45px] font-bold leading-[1.2]" style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif" }}>
-              Opt <span className="text-[#EA6490]">Puri Skin Clinic</span> for Your Facial Rejuvenation Surgery!
+              Opt <span className="text-[#EA6490]">Puri Skin Clinic</span> for Your Facial Rejuvenation!
             </h2>
             <div className="w-16 h-1 bg-[#EA6490] rounded-full mx-auto"></div>
             <div className="space-y-6 text-slate-300 font-medium text-lg leading-[1.8]">
               <p>
-                Deciding to undergo a facial rejuvenation surgery is not an easy decision. One cannot allow anyone and everyone to operate on their face. There is a lot of skill and experience required to satisfy one’s anxieties. With the help of experts at <strong>Puri Skin Clinic</strong>, you can make certain that you are able to undergo a <strong>facial rejuvenation surgery in Ludhiana</strong> without any worries or significant concerns.
+                Choosing a facial rejuvenation treatment is an important decision that calls for experienced dermatological skill. With the help of experts at <strong>Puri Skin Clinic</strong>, you can undergo <strong>facial rejuvenation in Ludhiana</strong> with personalized clinical oversight.
               </p>
               <p>
-                <strong>Dr Gurinderjit Singh Puri</strong> carries decades worth of experience under his belt. Therefore, any patient who undergoes this surgery procedure should not worry – your care is in capable hands. Our clinic also excels at providing personalised recommendations for each case. Consult our experts today and undergo a facial rejuvenation surgery without any worries!
+                <strong>Dr Gurinderjit Singh Puri</strong> and <strong>Dr Ashwajit Singh</strong> bring decades of combined clinical expertise and personalized recommendations for every patient. Consult our experts today to explore safe, customized rejuvenation options.
               </p>
             </div>
             <div className="pt-6">

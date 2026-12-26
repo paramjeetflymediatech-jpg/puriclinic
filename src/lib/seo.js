@@ -26,8 +26,8 @@ const DEFAULTS = {
     keywords: 'skin services, laser treatment, acne, dermatology services',
   },
   doctors: {
-    title: 'Our Doctors — Puri Skin Clinic',
-    description: 'Meet our experienced team of certified dermatologists and skin care specialists at Puri Skin Clinic.',
+    title: 'MD Dermatologists in Ludhiana | Puri Skin Clinic',
+    description: 'Meet Dr. Gurinderjit Singh Puri and Dr. Ashwajit Singh, MD dermatologists and hair specialists at Puri Skin Clinic, Ludhiana.',
     keywords: 'skin specialists, dermatologists, puri clinic doctors',
   },
   'contact-us': {
@@ -175,6 +175,11 @@ const DEFAULTS = {
     description: 'Searching best skin doctor in Ludhiana? Consult MD Skin specialist Dr. Gurinderjit Singh Puri and Dr. Ashwajit Singh, 50 years of combined experience. Book Now.',
     keywords: 'best skin doctor in Ludhiana, skin doctor in Ludhiana, skin specialist in Ludhiana, dermatologist in Ludhiana, best skin specialist in Ludhiana, best skin doctor in Ludhiana DMC, best skin doctor in Ludhiana near me',
   },
+  'privacy-policy': {
+    title: 'Privacy Policy | Puri Skin Clinic Ludhiana',
+    description: 'Read the Privacy Policy of Puri Skin Clinic, Ludhiana to learn how we handle consultation enquiries and patient contact details.',
+    keywords: 'privacy policy, puri skin clinic privacy, patient data protection',
+  },
 };
 
 /**
@@ -187,7 +192,8 @@ export async function getPageSeo(pageKey) {
     const row = await SeoSetting.findOne({ where: { page_key: pageKey } });
     const defaults = DEFAULTS[pageKey] || { title: SITE_NAME, description: '', keywords: '' };
 
-    const title = row?.title || defaults.title;
+    const validRowTitle = row?.title && row.title !== 'checkDoctor' ? row.title : '';
+    const title = validRowTitle || defaults.title;
     const description = row?.description || defaults.description;
     const keywords = row?.keywords || defaults.keywords;
     const ogTitle = row?.og_title || title;

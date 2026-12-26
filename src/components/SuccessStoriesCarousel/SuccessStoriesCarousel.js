@@ -101,12 +101,20 @@ export default function SuccessStoriesCarousel() {
 
           {/* Navigation Arrows & Pagination */}
           <div className="flex justify-center items-center gap-6 mt-12">
-            <button className="res-prev w-14 h-14 rounded-full border-2 border-slate-200 flex items-center justify-center text-slate-400 hover:border-[#EA6490] hover:text-[#EA6490] hover:scale-110 transition-all shadow-sm bg-white cursor-pointer">
-              <FaChevronLeft size={20} />
+            <button
+              type="button"
+              aria-label="Previous transformation"
+              className="res-prev w-14 h-14 rounded-full border-2 border-slate-200 flex items-center justify-center text-slate-400 hover:border-[#EA6490] hover:text-[#EA6490] hover:scale-110 transition-all shadow-sm bg-white cursor-pointer"
+            >
+              <FaChevronLeft size={20} aria-hidden="true" />
             </button>
             <div className="res-pagination flex items-center gap-3 min-w-[80px] justify-center"></div>
-            <button className="res-next w-14 h-14 rounded-full border-2 border-slate-200 flex items-center justify-center text-slate-400 hover:border-[#EA6490] hover:text-[#EA6490] hover:scale-110 transition-all shadow-sm bg-white cursor-pointer">
-              <FaChevronRight size={20} />
+            <button
+              type="button"
+              aria-label="Next transformation"
+              className="res-next w-14 h-14 rounded-full border-2 border-slate-200 flex items-center justify-center text-slate-400 hover:border-[#EA6490] hover:text-[#EA6490] hover:scale-110 transition-all shadow-sm bg-white cursor-pointer"
+            >
+              <FaChevronRight size={20} aria-hidden="true" />
             </button>
           </div>
         </div>

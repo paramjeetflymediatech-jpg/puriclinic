@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import TurnstileWidget from '@/components/TurnstileWidget/TurnstileWidget';
 
 export default function ContactForm({ theme = 'default' }) {
@@ -156,6 +157,13 @@ export default function ContactForm({ theme = 'default' }) {
       >
         {isSubmitting ? 'Sending...' : 'Send Messages'}
       </button>
+
+      <p className={`text-xs text-center ${isPinkTheme ? 'text-white/85' : 'text-slate-500'}`}>
+        By submitting, you agree to our{' '}
+        <Link href="/privacy-policy/" className="underline font-bold hover:opacity-80">
+          Privacy Policy
+        </Link>.
+      </p>
     </form>
   );
 }

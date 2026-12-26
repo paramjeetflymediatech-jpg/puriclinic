@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { FaUser, FaPhone, FaCommentDots, FaCheckCircle, FaExclamationCircle } from 'react-icons/fa';
 import TurnstileWidget from '@/components/TurnstileWidget/TurnstileWidget';
 
@@ -171,6 +172,13 @@ export default function AppointmentForm({ theme = 'default' }) {
       >
         {isSubmitting ? 'Sending Request...' : 'Book Consultation'}
       </button>
+
+      <p className={`text-xs text-center ${isPink ? 'text-white/85' : 'text-slate-500'}`}>
+        By submitting, you agree to our{' '}
+        <Link href="/privacy-policy/" className="underline font-bold hover:opacity-80">
+          Privacy Policy
+        </Link>.
+      </p>
     </form>
   );
 }

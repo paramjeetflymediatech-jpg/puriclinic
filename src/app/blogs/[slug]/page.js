@@ -16,14 +16,15 @@ export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }) {
   const resolvedParams = await params;
-  const slug = decodeURIComponent(resolvedParams.slug);
-  const blog = await Blog.findOne({ where: { slug, is_published: true } });
+  const rawSlug = decodeURIComponent(resolvedParams.slug);
+  const cleanSlug = rawSlug.replace(/\?+$/, '');
+  const blog = await Blog.findOne({ where: { slug: [rawSlug, cleanSlug], is_published: true } });
 
   if (!blog) {
     return { title: 'Blog Not Found' };
   }
 
-  const customSeo = await getPageSeo(`blog:${slug}`);
+  const customSeo = await getPageSeo(`blog:${blog.slug}`);
 
   const title = blog.meta_title || (customSeo.title !== 'Puri Skin Clinic' ? customSeo.title : `${blog.title} | Puri Skin Clinic Blog`);
   const description = blog.meta_description || customSeo.description || blog.excerpt || '';
@@ -45,10 +46,11 @@ export async function generateMetadata({ params }) {
 
 export default async function SingleBlog({ params }) {
   const resolvedParams = await params;
-  const slug = decodeURIComponent(resolvedParams.slug);
+  const rawSlug = decodeURIComponent(resolvedParams.slug);
+  const cleanSlug = rawSlug.replace(/\?+$/, '');
   const [rawBlog, customSeo] = await Promise.all([
-    Blog.findOne({ where: { slug, is_published: true } }),
-    getPageSeo(`blog:${slug}`)
+    Blog.findOne({ where: { slug: [rawSlug, cleanSlug], is_published: true } }),
+    getPageSeo(`blog:${cleanSlug}`)
   ]);
 
   if (!rawBlog) {
@@ -56,6 +58,19 @@ export default async function SingleBlog({ params }) {
   }
 
   const blog = rawBlog.get({ plain: true });
+  const isHindi = blog.language === 'hi' || /[\u0900-\u097F]/.test(`${blog.title || ''} ${blog.content || ''}`);
+
+  let parsedMetaSchema = null;
+  if (blog.meta_schema && String(blog.meta_schema).trim()) {
+    try {
+      const candidate = JSON.parse(blog.meta_schema);
+      if (candidate && typeof candidate === 'object' && Object.keys(candidate).length > 0) {
+        parsedMetaSchema = candidate;
+      }
+    } catch {
+      parsedMetaSchema = null;
+    }
+  }
 
   const author = getAuthor(blog.author_slug);
   const authorSchema = generateAuthorSchema(author, blog);
@@ -65,7 +80,7 @@ export default async function SingleBlog({ params }) {
     : 'February 10, 2026';
 
   return (
-    <div className="bg-white min-h-screen">
+    <div className="bg-white min-h-screen" lang={isHindi ? 'hi' : 'en'}>
       <JsonLd schema={customSeo.schema} />
 
       {/* Structured Schema Markup (BlogPosting + Author Person Schema) */}
@@ -213,11 +228,11 @@ export default async function SingleBlog({ params }) {
           </div>
         </div>
 
-        {/* Custom JSON-LD Schema if specified on the blog */}
-        {blog.meta_schema && (
+        {/* Custom JSON-LD Schema if specified and valid on the blog */}
+        {parsedMetaSchema && (
           <script
             type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: blog.meta_schema }}
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(parsedMetaSchema) }}
           />
         )}
       </div>

@@ -177,57 +177,6 @@ export default function WartRemovalClient() {
           </div>
         </section>
 
-        {/* SECTION 4: TESTIMONIALS */}
-        <section className="py-20 border-t border-slate-100">
-          <div className="text-center mb-16 space-y-4">
-            <h2 className="text-3xl md:text-[45px] font-bold text-slate-900" style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif" }}>
-              Our Happy <span className="text-[#EA6490]">Customers</span>
-            </h2>
-            <div className="w-16 h-1 bg-[#EA6490] rounded-full mx-auto"></div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[
-              {
-                name: "Simran Kaur",
-                location: "Ludhiana",
-                text: "I was skeptical at first, but the laser hair removal for my facial hair at Puri Skin Clinic has been a game-changer. The staff was professional, and the results are fantastic. Thank you, Dr. Puri!",
-                rating: 5
-              },
-              {
-                name: "Rajat Mehta",
-                location: "Chandigarh",
-                text: "Getting laser hair removal for my underarms at Puri Skin Clinic was the best decision ever. The process was quick and nearly painless. No more waxing for me!",
-                rating: 5
-              },
-              {
-                name: "Anjali Sharma",
-                location: "Ludhiana",
-                text: "Puri Skin Clinic’s laser hair removal service is top-notch. The results are impressive, and the team is incredibly skilled and friendly. Highly recommended!",
-                rating: 5
-              }
-            ].map((testimonial, idx) => (
-              <div key={idx} className="p-8 rounded-[2rem] bg-slate-50 border border-slate-100 flex flex-col justify-between hover:shadow-xl transition-all h-full">
-                <div className="space-y-4">
-                  <div className="flex text-yellow-400 gap-1">
-                    {[...Array(testimonial.rating)].map((_, i) => <FaStar key={i} />)}
-                    <span className="ml-2 text-slate-400 text-sm font-bold">{testimonial.rating}/5</span>
-                  </div>
-                  <p className="text-slate-700 font-medium italic leading-relaxed">
-                    “{testimonial.text}”
-                  </p>
-                </div>
-                <div className="mt-8 border-t border-slate-200 pt-6">
-                  <p className="font-bold text-slate-900">{testimonial.name}</p>
-                  <p className="text-[#EA6490] text-sm font-bold uppercase tracking-widest">{testimonial.location}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-
-   
         {/* SECTION 5: FINAL CTA */}
         <section className="bg-slate-900 text-white rounded-[3rem] p-10 md:p-20 relative overflow-hidden shadow-2xl">
           <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full translate-x-1/2 -translate-y-1/2 blur-3xl"></div>

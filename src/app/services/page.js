@@ -249,7 +249,49 @@ export default async function ServicesPage() {
         </div>
       </section>
 
-      {/* ── SECTION 3: FREQUENTLY ASKED QUESTIONS ── */}
+      {/* ── SECTION 3: ALL SPECIALIZED TREATMENTS LINKS ── */}
+      <section className="max-w-[1300px] mx-auto px-6 py-12 border-t border-slate-100">
+        <div className="text-center max-w-3xl mx-auto mb-10 space-y-3">
+          <h2 className="text-2xl md:text-3xl font-bold text-slate-900" style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif" }}>
+            Explore All <span className="text-[#EA6490]">Specialized Procedures</span>
+          </h2>
+          <p className="text-slate-600 text-base font-medium">
+            Direct access to every clinical dermatology, laser, and hair restoration procedure offered at Puri Skin Clinic.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+          {[
+            { name: 'Wart Removal in Ludhiana', href: '/wart-removal-in-ludhiana/' },
+            { name: 'Botox Treatment', href: '/botox/' },
+            { name: 'Dermal Fillers', href: '/fillers/' },
+            { name: 'Dermaroller Microneedling', href: '/dermaroller/' },
+            { name: 'Non-Surgical Facelift', href: '/non-surgical-facelift/' },
+            { name: 'Radio-Frequency Tightening', href: '/radio-frequency/' },
+            { name: 'Mesotherapy', href: '/mesotherapy/' },
+            { name: 'Chemical Peel', href: '/chemical-peel/' },
+            { name: 'Dermapen 4', href: '/dermapen/' },
+            { name: 'Laser Hair Removal', href: '/laser-hair-removal/' },
+            { name: 'Hair Transplantation', href: '/hair-transplantation/' },
+            { name: 'PRP for Hair & Skin', href: '/prp-for-hair-and-skin/' },
+            { name: 'GFC Therapy', href: '/growth-factor-concentrate/' },
+            { name: 'Exosome Therapy', href: '/exosome/' },
+            { name: 'Acne Treatment', href: '/acne-treatment/' },
+            { name: 'Melasma Treatment', href: '/melasma-treatment/' },
+          ].map((proc) => (
+            <Link
+              key={proc.href}
+              href={proc.href}
+              className="flex items-center justify-between gap-2 p-4 rounded-2xl bg-slate-50 border border-slate-100 hover:border-[#EA6490]/40 hover:bg-white hover:shadow-md transition-all text-sm font-bold text-slate-800 hover:text-[#EA6490]"
+            >
+              <span>{proc.name}</span>
+              <FaArrowRight size={11} className="flex-shrink-0" aria-hidden="true" />
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* ── SECTION 4: FREQUENTLY ASKED QUESTIONS ── */}
       <FAQAccordion faqs={FAQ_DATA.services} title="Frequently Asked Questions" />
 
       {/* ── SECTION 4: CTA SECTION ── */}

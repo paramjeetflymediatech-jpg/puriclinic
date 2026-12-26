@@ -80,9 +80,20 @@ export async function GET(request) {
   }
 }
 
+function normalizeSlug(raw) {
+  if (!raw) return '';
+  return String(raw)
+    .trim()
+    .replace(/\?+/g, '')
+    .replace(/^\/+|\/+$/g, '');
+}
+
 export async function POST(request) {
   try {
     const body = await request.json();
+    if (body.slug) {
+      body.slug = normalizeSlug(body.slug);
+    }
     const blog = await Blog.create(body);
     return NextResponse.json({ success: true, blog });
   } catch(err) {
@@ -99,6 +110,9 @@ export async function PUT(request) {
     const body = await request.json();
     const { id, ...updateData } = body;
     if (!id) return NextResponse.json({ error: 'Missing ID' }, { status: 400 });
+    if (updateData.slug) {
+      updateData.slug = normalizeSlug(updateData.slug);
+    }
 
     const blog = await Blog.findByPk(id);
     if (!blog) return NextResponse.json({ error: 'Blog not found' }, { status: 404 });

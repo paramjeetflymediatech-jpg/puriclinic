@@ -273,7 +273,7 @@ export default function ExosomeClient() {
             
             <div className="space-y-8 text-black font-medium text-lg leading-[1.8]">
               <p>
-                Puri Skin Clinic is a premier destination for advanced dermatological care, offering expert solutions in skin treatments, hair restoration, and vitiligo cure. Our exosome protocols represent the absolute peak of modern regenerative medicine.
+                Puri Skin Clinic is a premier destination for advanced dermatological care, offering expert solutions in skin treatments, hair restoration, and vitiligo care. Our exosome protocols represent the absolute peak of modern regenerative medicine.
               </p>
             <div className="pt-6">
                 <Link href="/book-appointment/" className="inline-flex items-center gap-4 bg-slate-900 text-white px-12 py-6 rounded-full font-black uppercase tracking-widest text-[13px] hover:bg-[#EA6490] transition-all shadow-2xl active:scale-95 group">
