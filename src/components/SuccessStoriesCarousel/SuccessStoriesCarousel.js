@@ -134,15 +134,19 @@ export default function SuccessStoriesCarousel({ initialStories = null }) {
         .res-pagination .swiper-pagination-bullet {
           width: 10px;
           height: 10px;
-          background: #cbd5e1;
+          box-sizing: content-box;
+          border: 7px solid transparent;
+          background: #94a3b8;
+          background-clip: padding-box;
           opacity: 1;
           transition: all 0.3s ease;
           margin: 0 !important;
         }
         .res-pagination .swiper-pagination-bullet-active {
           background: #C23564;
-          width: 25px;
-          border-radius: 5px;
+          background-clip: padding-box;
+          width: 24px;
+          border-radius: 9999px;
         }
       `}</style>
     </section>

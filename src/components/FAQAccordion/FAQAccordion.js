@@ -82,14 +82,14 @@ function FaqItem({ faq, index, isOpen, onClick }) {
           </span>
         </div>
         <div className={`transition-transform duration-300 ${isOpen ? 'rotate-45' : ''}`}>
-          <FaChevronRight className={`text-[#EA6490] ${isOpen ? 'rotate-90' : ''}`} />
+          <FaChevronRight className={`text-[#C23564] ${isOpen ? 'rotate-90' : ''}`} aria-hidden="true" />
         </div>
       </button>
       
       <div className={`transition-all duration-500 ease-in-out ${isOpen ? 'max-h-[500px] opacity-100 p-6 pt-0' : 'max-h-0 opacity-0 overflow-hidden'}`}>
         {typeof faq.answer === 'string' ? (
           <p
-            className="text-black font-small leading-relaxed border-t border-slate-50 pt-4 [&_a]:text-[#EA6490] [&_a]:underline [&_a]:font-semibold hover:[&_a]:text-[#d4547a]"
+            className="text-black font-small leading-relaxed border-t border-slate-50 pt-4 [&_a]:text-[#C23564] [&_a]:underline [&_a]:font-semibold hover:[&_a]:text-[#a62a53]"
             dangerouslySetInnerHTML={{ __html: faq.answer }}
           />
         ) : (

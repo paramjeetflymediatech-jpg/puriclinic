@@ -214,7 +214,6 @@ const Header = () => {
                   width={250}
                   height={160}
                   className="w-[200px] lg:w-[250px] h-auto object-contain"
-                  priority
                 />
               </Link>
             </div>

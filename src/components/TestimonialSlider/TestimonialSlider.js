@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import Image from 'next/image';
 import { FaStar, FaChevronLeft, FaChevronRight, FaGoogle, FaChevronDown, FaChevronUp, FaCheckCircle } from 'react-icons/fa';
 
 import styles from './TestimonialSlider.module.css';
@@ -198,16 +199,20 @@ const TestimonialSlider = ({ testimonials }) => {
                     <div className={styles.cardHeader}>
                       {/* Avatar */}
                       {hasAvatar ? (
-                        <img
+                        <Image
                           src={test.avatar_url}
                           alt={test.author}
                           width={44}
                           height={44}
+                          unoptimized
+                          loading="lazy"
                           className={styles.avatar}
                           style={{ objectFit: 'cover' }}
                           onError={e => {
                             e.currentTarget.style.display = 'none';
-                            e.currentTarget.nextElementSibling.style.display = 'flex';
+                            if (e.currentTarget.nextElementSibling) {
+                              e.currentTarget.nextElementSibling.style.display = 'flex';
+                            }
                           }}
                         />
                       ) : null}

@@ -9,20 +9,20 @@ const StatsStrip = () => {
   ];
 
   return (
-    <div className="bg-[#EA6490] py-12 md:py-16">
+    <div className="bg-[#C23564] py-12 md:py-16">
       <div className="max-w-[1400px] mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-0">
           {stats.map((stat, index) => (
             <div 
               key={index} 
               className={`flex flex-col items-center justify-center text-center px-8 ${
-                index !== stats.length - 1 ? 'md:border-r border-white/20' : ''
+                index !== stats.length - 1 ? 'md:border-r border-white/25' : ''
               }`}
             >
               <span className="text-4xl md:text-5xl lg:text-6xl font-heading text-white font-black mb-2">
                 {stat.value}
               </span>
-              <span className="text-white/90 text-xs md:text-sm font-bold uppercase tracking-[0.15em] leading-relaxed max-w-[200px]">
+              <span className="text-white text-xs md:text-sm font-bold uppercase tracking-[0.15em] leading-relaxed max-w-[200px]">
                 {stat.label}
               </span>
             </div>

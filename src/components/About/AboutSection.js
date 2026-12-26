@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 
 const AboutSection = () => {
   return (
@@ -26,7 +27,7 @@ const AboutSection = () => {
 
         {/* Left Doctor */}
         <div className="hidden lg:flex w-[320px] flex-shrink-0 items-end self-end">
-          <img
+          <Image
             src="/doctors/dr-gurinderjit-singh/dr1.avif"
             alt="Dr Gurinderjit Singh Puri"
             width={320}
@@ -96,7 +97,7 @@ const AboutSection = () => {
 
         {/* Right Doctor */}
         <div className="hidden lg:flex w-[320px] flex-shrink-0 items-end self-end">
-          <img
+          <Image
             src="/doctors/dr-ashwajit/drsa.png"
             alt="Dr Ashwajit Singh"
             width={320}

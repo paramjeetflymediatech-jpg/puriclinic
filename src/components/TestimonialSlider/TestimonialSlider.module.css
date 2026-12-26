@@ -58,7 +58,7 @@
 }
 
 .basedOn {
-  color: #64748b;
+  color: #475569;
   font-size: 0.9rem;
   font-weight: 600;
   margin-bottom: 1rem;
@@ -269,20 +269,33 @@
 }
 
 .dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #cbd5e1;
+  width: 24px;
+  height: 24px;
+  background: transparent;
   border: none;
   cursor: pointer;
   padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dot::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #94a3b8;
   transition: all 0.3s ease;
 }
 
 .dotActive {
+  width: 28px;
+}
+
+.dotActive::after {
   background: #C23564;
   width: 24px;
-  border-radius: 10px;
 }
 
 /* ════════════════════════════

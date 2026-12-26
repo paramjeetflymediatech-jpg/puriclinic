@@ -30,6 +30,7 @@ export default async function Home() {
     SuccessStory.findAll({
       where: { is_active: true, media_type: 'image' },
       order: [['createdAt', 'DESC']],
+      limit: 9,
     }),
   ]);
 

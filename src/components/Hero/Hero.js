@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { getImageProps } from 'next/image';
+import { preload } from 'react-dom';
 import { FaChevronLeft, FaChevronRight } from 'react-icons/fa';
 
 const slides = [
@@ -31,54 +31,41 @@ const slides = [
   },
 ];
 
-const HeroSlide = ({ slide, isFirst, isActive }) => {
-  const common = {
-    alt: slide.alt,
-    sizes: '100vw',
-    quality: 80,
-  };
-
-  const {
-    props: { srcSet: desktopSrcSet },
-  } = getImageProps({
-    ...common,
-    width: 1919,
-    height: 557,
-    src: slide.image,
-  });
-
-  const {
-    props: { srcSet: mobileSrcSet, ...mobileRest },
-  } = getImageProps({
-    ...common,
-    width: slide.mobileWidth,
-    height: slide.mobileHeight,
-    src: slide.mobileImage,
-  });
-
-  return (
-    <div
-      className={`w-full transition-opacity duration-1000 ease-in-out ${
-        isActive ? 'opacity-100 z-10 relative' : 'opacity-0 z-0 absolute inset-0'
-      }`}
-    >
-      <picture>
-        <source media="(min-width: 768px)" srcSet={desktopSrcSet} width={1919} height={557} />
-        <img
-          {...mobileRest}
-          srcSet={mobileSrcSet}
-          loading={isFirst ? 'eager' : 'lazy'}
-          fetchPriority={isFirst ? 'high' : undefined}
-          decoding="async"
-          className="w-full h-auto object-cover object-center"
-        />
-      </picture>
-      <div className="absolute inset-0 bg-black/20"></div>
-    </div>
-  );
-};
+const HeroSlide = ({ slide, isFirst, isActive }) => (
+  <div
+    className={`w-full transition-opacity duration-200 ease-out ${
+      isActive ? 'opacity-100 z-10 relative' : 'opacity-0 z-0 absolute inset-0 pointer-events-none'
+    }`}
+  >
+    <picture>
+      <source media="(min-width: 768px)" srcSet={slide.image} width={1919} height={557} />
+      <img
+        src={slide.mobileImage}
+        alt={slide.alt}
+        width={slide.mobileWidth}
+        height={slide.mobileHeight}
+        loading={isFirst ? 'eager' : 'lazy'}
+        fetchPriority={isFirst ? 'high' : 'low'}
+        decoding={isFirst ? 'sync' : 'async'}
+        className="w-full h-auto object-cover object-center"
+      />
+    </picture>
+    <div className="absolute inset-0 bg-black/20"></div>
+  </div>
+);
 
 const Hero = () => {
+  preload('/mobile-slider/first.webp', {
+    as: 'image',
+    fetchPriority: 'high',
+    media: '(max-width: 767px)',
+  });
+  preload('/slider-image-3.avif', {
+    as: 'image',
+    fetchPriority: 'high',
+    media: '(min-width: 768px)',
+  });
+
   const [currentSlide, setCurrentSlide] = useState(0);
   const [loadExtraSlides, setLoadExtraSlides] = useState(false);
 
@@ -93,14 +80,16 @@ const Hero = () => {
   };
 
   useEffect(() => {
-    const mountTimer = setTimeout(() => setLoadExtraSlides(true), 2500);
-    const slideTimer = setInterval(() => {
+    let slideTimer;
+    const startDelay = setTimeout(() => {
       setLoadExtraSlides(true);
-      setCurrentSlide((prev) => (prev === slides.length - 1 ? 0 : prev + 1));
-    }, 5000);
+      slideTimer = setInterval(() => {
+        setCurrentSlide((prev) => (prev === slides.length - 1 ? 0 : prev + 1));
+      }, 6000);
+    }, 10000);
     return () => {
-      clearTimeout(mountTimer);
-      clearInterval(slideTimer);
+      clearTimeout(startDelay);
+      if (slideTimer) clearInterval(slideTimer);
     };
   }, []);
 
@@ -124,7 +113,7 @@ const Hero = () => {
           <button
             type="button"
             onClick={prevSlide}
-            className="pointer-events-auto bg-transparent text-white/75 hover:text-white transition-colors p-2"
+            className="pointer-events-auto bg-transparent text-white/80 hover:text-white transition-colors p-2 min-w-[44px] min-h-[44px] flex items-center justify-center"
             aria-label="Previous Slide"
           >
             <FaChevronLeft className="text-2xl md:text-3xl" aria-hidden="true" />
@@ -133,7 +122,7 @@ const Hero = () => {
           <button
             type="button"
             onClick={nextSlide}
-            className="pointer-events-auto bg-transparent text-white/75 hover:text-white transition-colors p-2"
+            className="pointer-events-auto bg-transparent text-white/80 hover:text-white transition-colors p-2 min-w-[44px] min-h-[44px] flex items-center justify-center"
             aria-label="Next Slide"
           >
             <FaChevronRight className="text-2xl md:text-3xl" aria-hidden="true" />
