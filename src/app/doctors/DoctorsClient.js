@@ -6,7 +6,7 @@ import { FaUserMd, FaChevronRight, FaPlus, FaCalendarCheck, FaCheckCircle } from
 
 export default function DoctorsClient({ initialDoctors = [] }) {
   const [doctors, setDoctors] = useState(initialDoctors);
-  const [loading, setLoading] = useState(initialDoctors.length === 0);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     if (initialDoctors.length > 0) return;
@@ -14,21 +14,36 @@ export default function DoctorsClient({ initialDoctors = [] }) {
       try {
         const res = await fetch('/api/doctors');
         const data = await res.json();
-        setDoctors(data.doctors || []);
+        if (data.doctors?.length > 0) setDoctors(data.doctors);
       } catch (err) {
         console.error(err);
-      } finally {
-        setLoading(false);
       }
     };
     fetchDoctors();
   }, [initialDoctors.length]);
 
-  if (loading && doctors.length === 0) return (
-    <div className="min-h-screen bg-white flex items-center justify-center">
-       <div className="w-12 h-12 border-4 border-[#EA6490] border-t-transparent rounded-full animate-spin"></div>
-    </div>
-  );
+  const fallbackDoctors = [
+    {
+      id: 'dr-gurinderjit-singh',
+      name: 'Dr. Gurinderjit Singh Puri',
+      designation: 'Chief Dermatologist & Founder',
+      degree: 'MBBS, MD Dermatology (DMC Ludhiana)',
+      bio: 'Renowned senior dermatologist with decades of clinical dermatology and hair transplant experience at Puri Skin Clinic, Ludhiana.',
+      image_url: '/doctors/dr-gurinderjit-singh/de3.avif',
+      directHref: '/dr-gurinderjit-singh/',
+    },
+    {
+      id: 'dr-ashwajit-singh',
+      name: 'Dr. Ashwajit Singh',
+      designation: 'Senior Dermatologist',
+      degree: 'MBBS (DMC Ludhiana), MD Dermatology (JSS Mysore)',
+      bio: 'Ex-Senior Resident at DMCH Ludhiana specializing in clinical dermatology, aesthetic procedures, laser treatments, and hair restoration.',
+      image_url: '/doctors/dr-ashwajit/de4.avif',
+      directHref: '/dr-ashwajit-singh/',
+    },
+  ];
+
+  const displayedDoctors = doctors.length > 0 ? doctors : fallbackDoctors;
 
   return (
     <div className="bg-white min-h-screen pb-22">
@@ -38,19 +53,19 @@ export default function DoctorsClient({ initialDoctors = [] }) {
         <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-[#4CA6AE]/5 blur-[120px] rounded-full translate-y-1/2 -translate-x-1/2"></div>
         
         <div className="container mx-auto px-6 text-center relative z-10">
-          <span className="inline-block px-5 py-2 bg-[#EA6490]/10 text-[#EA6490] rounded-full text-[10px] font-black uppercase tracking-[0.25em] mb-6 border border-[#EA6490]/10">
+          <span className="inline-block px-5 py-2 bg-[#C23564]/10 text-[#C23564] rounded-full text-[10px] font-black uppercase tracking-[0.25em] mb-6 border border-[#C23564]/15">
             Expert Medical Team
           </span>
           <h1 className="text-5xl md:text-7xl lg:text-8xl font-heading font-black leading-[0.95] mb-8 text-slate-900 tracking-tight">
-            Meet Our <span className="text-[#EA6490]"> Specialists</span>
+            Meet Our <span className="text-[#C23564]"> Specialists</span>
           </h1>
-          <p className="max-w-2xl mx-auto text-slate-500 text-lg md:text-xl font-medium leading-relaxed">
+          <p className="max-w-2xl mx-auto text-slate-600 text-lg md:text-xl font-medium leading-relaxed">
             Puri Skin Clinic is home to world-class dermatologists and aesthetic specialists dedicated to delivering science-backed results.
           </p>
           <div className="mt-8 flex justify-center">
             <Link
               href="/best-skin-doctor-in-ludhiana/"
-              className="inline-flex items-center gap-3 bg-[#EA6490] text-white px-8 py-4 rounded-full font-bold text-xs md:text-sm uppercase tracking-wider hover:bg-slate-900 transition-all shadow-lg"
+              className="inline-flex items-center gap-3 bg-[#C23564] text-white px-8 py-4 rounded-full font-bold text-xs md:text-sm uppercase tracking-wider hover:bg-slate-900 transition-all shadow-lg"
             >
               <span>Best Skin Doctor in Ludhiana – MD Dermatologists</span>
               <FaChevronRight size={11} aria-hidden="true" />
@@ -61,10 +76,10 @@ export default function DoctorsClient({ initialDoctors = [] }) {
 
       <div className="container mx-auto px-6 mt-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-12">
-          {doctors.map((doctor) => (
+          {displayedDoctors.map((doctor) => (
             <Link 
               key={doctor.id} 
-              href={`/doctors/${doctor.slug}/`}
+              href={doctor.directHref || `/doctors/${doctor.slug}/`}
               className="group flex flex-col bg-white rounded-[2.5rem] overflow-hidden border border-slate-100/80 shadow-[0_15px_45px_rgba(0,0,0,0.03)] hover:shadow-[0_30px_70px_rgba(0,0,0,0.08)] transition-all duration-500 hover:-translate-y-2"
             >
               <div className="aspect-[4/5] relative overflow-hidden bg-slate-50">

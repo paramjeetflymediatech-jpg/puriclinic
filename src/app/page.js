@@ -9,7 +9,7 @@ import SuccessStoriesCarousel from '@/components/SuccessStoriesCarousel/SuccessS
 import StatsStrip from '@/components/Stats/StatsStrip';
 import DoctorBios from '@/components/Doctors/DoctorBios';
 import TestimonialSlider from '@/components/TestimonialSlider/TestimonialSlider';
-import { Testimonial } from '@/lib/models';
+import { Testimonial, SuccessStory } from '@/lib/models';
 import { getPageSeo } from '@/lib/seo';
 import AppointmentCTA from '@/components/AppointmentCTA/AppointmentCTA';
 import JsonLd from '@/components/Seo/JsonLd';
@@ -20,12 +20,18 @@ export async function generateMetadata() {
 }
 
 export default async function Home() {
-  const seoData = await getPageSeo('home');
-  const testimonials = await Testimonial.findAll({
-    where: { is_active: true },
-    order: [['createdAt', 'DESC']],
-    limit: 20,
-  });
+  const [seoData, testimonials, successStories] = await Promise.all([
+    getPageSeo('home'),
+    Testimonial.findAll({
+      where: { is_active: true },
+      order: [['createdAt', 'DESC']],
+      limit: 20,
+    }),
+    SuccessStory.findAll({
+      where: { is_active: true, media_type: 'image' },
+      order: [['createdAt', 'DESC']],
+    }),
+  ]);
 
   return (
     <>
@@ -36,7 +42,7 @@ export default async function Home() {
       <AboutSection/>
       <ReasonsSection />
       <DoctorBios />
-      <SuccessStoriesCarousel title="Patient Transformations" />
+      <SuccessStoriesCarousel title="Patient Transformations" initialStories={JSON.parse(JSON.stringify(successStories))} />
       <AppointmentCTA />
       <StatsStrip />
       <FAQAccordion faqs={FAQ_DATA.general} />

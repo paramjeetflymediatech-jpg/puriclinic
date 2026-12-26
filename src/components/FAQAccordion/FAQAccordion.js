@@ -20,11 +20,11 @@ export default function FaqAccordion({ faqs, title = "Frequently Asked Questions
       <div className="container mx-auto px-6">
         {title && (
           <div className="text-center mb-16">
-            <span className="inline-block px-4 py-1.5 bg-[#EA6490]/10 text-[#EA6490] rounded-full text-[10px] font-black uppercase tracking-widest mb-4">
+            <span className="inline-block px-4 py-1.5 bg-[#C23564]/10 text-[#C23564] rounded-full text-[10px] font-black uppercase tracking-widest mb-4">
               Common Queries
             </span>
             <h2 className="text-4xl md:text-5xl font-heading font-black text-slate-900" style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif" }}>
-              {title.split(' ').slice(0, -1).join(' ')} <span className="text-[#EA6490]">{title.split(' ').slice(-1)}</span>
+              {title.split(' ').slice(0, -1).join(' ')} <span className="text-[#C23564]">{title.split(' ').slice(-1)}</span>
             </h2>
           </div>
         )}
@@ -70,12 +70,14 @@ function FaqItem({ faq, index, isOpen, onClick }) {
   return (
     <div className="bg-white rounded-2xl border border-slate-100 overflow-hidden transition-all duration-300 hover:shadow-md">
       <button 
+        type="button"
+        aria-expanded={isOpen}
         onClick={onClick}
         className="w-full flex items-center justify-between p-6 text-left focus:outline-none"
       >
         <div className="flex items-center gap-4">
-          <span className="text-[#EA6490] font-black text-sm opacity-50">{displayIndex}</span>
-          <span className="font-bold text-slate-800 text-[16px] leading-tight group-hover:text-[#ea6490] transition-colors">
+          <span className="text-[#C23564] font-black text-sm">{displayIndex}</span>
+          <span className="font-bold text-slate-800 text-[16px] leading-tight group-hover:text-[#C23564] transition-colors">
             {faq.question}
           </span>
         </div>

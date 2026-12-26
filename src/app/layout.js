@@ -1,35 +1,21 @@
 // Root Layout for Puri Skin Clinic
 import './globals.css';
-import { Nunito_Sans, Playfair_Display, Lora, Cormorant_Garamond } from 'next/font/google';
+import { Nunito_Sans, Playfair_Display } from 'next/font/google';
 export const dynamic = 'force-dynamic';
 import { getGlobalSchema, getGlobalScripts } from '../lib/seo';
 import { HeaderConditional, FooterConditional } from '@/components/ConditionalLayout/ConditionalLayout';
 
 const nunitoSans = Nunito_Sans({
   subsets: ['latin'],
-  weight: ['300', '400', '600', '700', '800', '900'],
+  weight: ['400', '600', '700', '800', '900'],
   variable: '--font-nunito-sans',
   display: 'swap',
 });
 
 const playfairDisplay = Playfair_Display({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+  weight: ['400', '600', '700'],
   variable: '--font-playfair',
-  display: 'swap',
-});
-
-const lora = Lora({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-lora',
-  display: 'swap',
-});
-
-const cormorantGaramond = Cormorant_Garamond({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
-  variable: '--font-cormorant',
   display: 'swap',
 });
 
@@ -90,7 +76,7 @@ export default async function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${nunitoSans.variable} ${playfairDisplay.variable} ${lora.variable} ${cormorantGaramond.variable}`}
+      className={`${nunitoSans.variable} ${playfairDisplay.variable}`}
       suppressHydrationWarning
     >
       <head>

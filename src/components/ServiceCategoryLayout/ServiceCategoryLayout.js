@@ -176,6 +176,7 @@ export default function ServiceCategoryLayout({
                   <Image
                     src={service.image}
                     fill
+                    sizes="(max-width: 640px) 100vw, 40vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-110"
                     alt={service.title}
                   />
@@ -187,9 +188,9 @@ export default function ServiceCategoryLayout({
                   </p>
                   <Link
                     href={service.link}
-                    className="inline-flex items-center gap-3 text-white bg-[#E1708E] px-8 py-3 rounded-full font-bold uppercase tracking-widest text-[10px] hover:bg-slate-900 transition-all self-start shadow-md"
+                    className="inline-flex items-center gap-3 text-white bg-[#C23564] px-8 py-3 rounded-full font-bold uppercase tracking-widest text-[10px] hover:bg-slate-900 transition-all self-start shadow-md"
                   >
-                    Read More <FaArrowRight />
+                    Explore {service.title} <FaArrowRight aria-hidden="true" />
                   </Link>
                 </div>
               </motion.div>

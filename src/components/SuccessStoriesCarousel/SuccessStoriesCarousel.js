@@ -15,13 +15,14 @@ import 'swiper/css/pagination';
 
 import { motion } from 'framer-motion';
 
-export default function SuccessStoriesCarousel() {
-  const [stories, setStories] = useState([]);
-  const [loading, setLoading] = useState(true);
+export default function SuccessStoriesCarousel({ initialStories = null }) {
+  const [stories, setStories] = useState(initialStories || []);
+  const [loading, setLoading] = useState(initialStories === null);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
 
   useEffect(() => {
+    if (initialStories !== null) return;
     const fetchStories = async () => {
       try {
         const res = await fetch('/api/success-stories');
@@ -36,7 +37,7 @@ export default function SuccessStoriesCarousel() {
       }
     };
     fetchStories();
-  }, []);
+  }, [initialStories]);
 
   if (loading) {
     return (
@@ -58,9 +59,9 @@ export default function SuccessStoriesCarousel() {
       <div className="max-w-[1300px] mx-auto space-y-12 px-6">
         <div className="space-y-4">
           <h2 className="text-3xl md:text-[45px] font-bold text-slate-900 leading-[1.2]" style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif" }}>
-            Remarkable Results <span className="text-[#EA6490]">That Speak Volumes</span>
+            Remarkable Results <span className="text-[#C23564]">That Speak Volumes</span>
           </h2>
-          <div className="w-16 h-1 bg-[#EA6490] rounded-full mx-auto"></div>
+          <div className="w-16 h-1 bg-[#C23564] rounded-full mx-auto"></div>
         </div>
 
         <div className="relative group">
@@ -104,7 +105,7 @@ export default function SuccessStoriesCarousel() {
             <button
               type="button"
               aria-label="Previous transformation"
-              className="res-prev w-14 h-14 rounded-full border-2 border-slate-200 flex items-center justify-center text-slate-400 hover:border-[#EA6490] hover:text-[#EA6490] hover:scale-110 transition-all shadow-sm bg-white cursor-pointer"
+              className="res-prev w-14 h-14 rounded-full border-2 border-slate-200 flex items-center justify-center text-slate-600 hover:border-[#C23564] hover:text-[#C23564] hover:scale-110 transition-all shadow-sm bg-white cursor-pointer"
             >
               <FaChevronLeft size={20} aria-hidden="true" />
             </button>
@@ -112,7 +113,7 @@ export default function SuccessStoriesCarousel() {
             <button
               type="button"
               aria-label="Next transformation"
-              className="res-next w-14 h-14 rounded-full border-2 border-slate-200 flex items-center justify-center text-slate-400 hover:border-[#EA6490] hover:text-[#EA6490] hover:scale-110 transition-all shadow-sm bg-white cursor-pointer"
+              className="res-next w-14 h-14 rounded-full border-2 border-slate-200 flex items-center justify-center text-slate-600 hover:border-[#C23564] hover:text-[#C23564] hover:scale-110 transition-all shadow-sm bg-white cursor-pointer"
             >
               <FaChevronRight size={20} aria-hidden="true" />
             </button>
@@ -139,7 +140,7 @@ export default function SuccessStoriesCarousel() {
           margin: 0 !important;
         }
         .res-pagination .swiper-pagination-bullet-active {
-          background: #EA6490;
+          background: #C23564;
           width: 25px;
           border-radius: 5px;
         }

@@ -17,19 +17,19 @@ const ServiceCard = ({ service }) => {
       </Link>
       
       <div className="p-10 flex flex-col items-center text-center flex-grow">
-        <h3 className="text-2xl font-heading text-[#222222] font-bold mb-6 group-hover:text-[#EA6490] transition-colors leading-tight min-h-[3.5rem] flex items-center justify-center">
+        <h3 className="text-2xl font-heading text-[#222222] font-bold mb-6 group-hover:text-[#C23564] transition-colors leading-tight min-h-[3.5rem] flex items-center justify-center">
           {service.name}
         </h3>
         
-        <p className="text-gray-500 font-medium line-clamp-4 leading-relaxed mb-10 flex-grow text-[0.95rem]">
+        <p className="text-gray-600 font-medium line-clamp-4 leading-relaxed mb-10 flex-grow text-[0.95rem]">
           {service.description}
         </p>
         
         <Link 
           href={`/services/${service.slug}/`} 
-          className="inline-block px-10 py-4 bg-[#EA6490]/10 text-[#EA6490] hover:bg-[#EA6490] hover:text-white rounded-full font-black uppercase text-[0.75rem] tracking-[0.2em] transition-all duration-500 shadow-sm hover:shadow-lg active:scale-95"
+          className="inline-block px-10 py-4 bg-[#C23564]/10 text-[#C23564] hover:bg-[#C23564] hover:text-white rounded-full font-black uppercase text-[0.75rem] tracking-[0.2em] transition-all duration-500 shadow-sm hover:shadow-lg active:scale-95"
         >
-          Read More
+          Explore {service.name}
         </Link>
       </div>
     </div>

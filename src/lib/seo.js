@@ -192,12 +192,12 @@ export async function getPageSeo(pageKey) {
     const row = await SeoSetting.findOne({ where: { page_key: pageKey } });
     const defaults = DEFAULTS[pageKey] || { title: SITE_NAME, description: '', keywords: '' };
 
-    const validRowTitle = row?.title && row.title !== 'checkDoctor' ? row.title : '';
-    const title = validRowTitle || defaults.title;
-    const description = row?.description || defaults.description;
+    const isPlaceholder = (v) => Boolean(v && String(v).toLowerCase().includes('checkdoctor'));
+    const title = (!isPlaceholder(row?.title) && row?.title?.trim()) || defaults.title;
+    const description = (!isPlaceholder(row?.description) && row?.description?.trim()) || defaults.description;
     const keywords = row?.keywords || defaults.keywords;
-    const ogTitle = row?.og_title || title;
-    const ogDescription = row?.og_description || description;
+    const ogTitle = (!isPlaceholder(row?.og_title) && row?.og_title?.trim()) || title;
+    const ogDescription = (!isPlaceholder(row?.og_description) && row?.og_description?.trim()) || description;
     const ogImage = row?.og_image || DEFAULT_OG_IMAGE;
     
     const metadata = {

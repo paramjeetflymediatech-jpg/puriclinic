@@ -29,6 +29,9 @@ const AboutSection = () => {
           <img
             src="/doctors/dr-gurinderjit-singh/dr1.avif"
             alt="Dr Gurinderjit Singh Puri"
+            width={320}
+            height={420}
+            loading="lazy"
             className="w-full h-auto object-contain transform translate-y-[2px]"
           />
         </div>
@@ -69,21 +72,21 @@ const AboutSection = () => {
           <div className="flex flex-col sm:flex-row justify-center items-center gap-[20px]">
             <Link
               href="/book-appointment/"
-              className="bg-transparent text-white px-[40px] py-[15px] rounded-[50px] text-[16px] font-semibold border-[1px] border-white/80 hover:bg-[#EA6490] hover:border-[#EA6490] transition-all duration-300"
+              className="bg-transparent text-white px-[40px] py-[15px] rounded-[50px] text-[16px] font-semibold border-[1px] border-white/80 hover:bg-[#C23564] hover:border-[#C23564] transition-all duration-300"
               style={{ fontFamily: "var(--font-nunito-sans), 'Nunito Sans', sans-serif" }}
             >
               Book Appointment
             </Link>
             <Link
               href="/about-us/"
-              className="bg-transparent text-white px-[40px] py-[15px] rounded-[50px] text-[16px] font-semibold border-[1px] border-white/80 hover:bg-[#EA6490] hover:border-[#EA6490] transition-all duration-300"
+              className="bg-transparent text-white px-[40px] py-[15px] rounded-[50px] text-[16px] font-semibold border-[1px] border-white/80 hover:bg-[#C23564] hover:border-[#C23564] transition-all duration-300"
               style={{ fontFamily: "var(--font-nunito-sans), 'Nunito Sans', sans-serif" }}
             >
-              Read More
+              About Puri Skin Clinic
             </Link>
             <Link
               href="/best-skin-doctor-in-ludhiana/"
-              className="bg-[#EA6490] text-white px-[36px] py-[15px] rounded-[50px] text-[16px] font-semibold border-[1px] border-[#EA6490] hover:bg-white hover:text-slate-900 hover:border-white transition-all duration-300"
+              className="bg-[#C23564] text-white px-[36px] py-[15px] rounded-[50px] text-[16px] font-semibold border-[1px] border-[#C23564] hover:bg-white hover:text-slate-900 hover:border-white transition-all duration-300"
               style={{ fontFamily: "var(--font-nunito-sans), 'Nunito Sans', sans-serif" }}
             >
               Best Skin Doctor in Ludhiana
@@ -96,6 +99,9 @@ const AboutSection = () => {
           <img
             src="/doctors/dr-ashwajit/drsa.png"
             alt="Dr Ashwajit Singh"
+            width={320}
+            height={420}
+            loading="lazy"
             className="w-full h-auto object-cover transform translate-y-[2px]"
           />
         </div>

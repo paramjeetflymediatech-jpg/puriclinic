@@ -44,7 +44,7 @@ const ReasonsSection = () => {
               Reasons Why Puri Skin Clinic is a{' '}
             </span>
             <span 
-              className="text-[#EA6490] font-bold"
+              className="text-[#C23564] font-bold"
               style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif" }}
             >
               Premium Option
@@ -59,14 +59,14 @@ const ReasonsSection = () => {
               
               {/* Floating Teal Header */}
               <div className="absolute -top-[22px] z-20">
-                <div className="bg-[#4CA6AE] text-white px-[32px] py-[12px] rounded-[10px] text-[17px] font-bold shadow-lg tracking-wide whitespace-nowrap">
+                <div className="bg-[#2D787F] text-white px-[32px] py-[12px] rounded-[10px] text-[17px] font-bold shadow-lg tracking-wide whitespace-nowrap">
                   {item.title}
                 </div>
               </div>
 
               {/* Card Body */}
               <div 
-                className="relative w-full overflow-hidden bg-white border-[1px] border-[#fbdae3] rounded-[10px] pt-[85px] pb-[45px] px-[35px] min-h-[300px] flex flex-col justify-start items-center text-center transition-all duration-500 hover:shadow-2xl hover:border-[#EA6490]/30"
+                className="relative w-full overflow-hidden bg-white border-[1px] border-[#fbdae3] rounded-[10px] pt-[85px] pb-[45px] px-[35px] min-h-[300px] flex flex-col justify-start items-center text-center transition-all duration-500 hover:shadow-2xl hover:border-[#C23564]/30"
                 style={{
                   boxShadow: '0 15px 35px -15px rgba(0, 0, 0, 0.05)',
                 }}

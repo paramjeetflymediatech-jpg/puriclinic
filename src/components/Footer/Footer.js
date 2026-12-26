@@ -48,12 +48,12 @@ const Footer = () => {
 
             {/* ── COLUMN 2: Quick Links ── */}
             <div className="md:pl-[100px] pb-8 md:pb-0">
-              <h4
+              <h3
                 className="text-white text-[22px] font-bold mb-[30px]"
                 style={{ fontFamily: "var(--font-nunito-sans), 'Nunito Sans', sans-serif" }}
               >
                 Quick Links
-              </h4>
+              </h3>
               <ul className="flex flex-col gap-[18px]">
                 {[
                   { name: 'About Us', link: '/about-us/' },
@@ -79,11 +79,11 @@ const Footer = () => {
 
             {/* ── COLUMN 3: Connect Us ── */}
             <div className="pb-8 md:pb-0">
-              <h4
+              <h3
                 className="text-white text-[22px] font-bold mb-[30px]" style={{ fontFamily: "var(--font-nunito-sans), 'Nunito Sans', sans-serif" }}
               >
                 Connect Us
-              </h4>
+              </h3>
 
               <div className="flex flex-col gap-[18px]">
                 {/* Location */}

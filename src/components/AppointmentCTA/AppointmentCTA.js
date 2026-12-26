@@ -10,6 +10,7 @@ const AppointmentCTA = () => {
         src="/bgimg.jpg"
         alt="Dermatological Care"
         fill
+        sizes="100vw"
         className={styles.backgroundImage}
         priority={false}
       />
@@ -24,10 +25,8 @@ const AppointmentCTA = () => {
         </p>
         
         <div className={styles.buttonContainer}>
-          <Link href="/book-appointment/">
-            <button className={styles.appointmentButton}>
-              Book Appointment
-            </button>
+          <Link href="/book-appointment/" className={styles.appointmentButton}>
+            Book Appointment
           </Link>
         </div>
       </div>

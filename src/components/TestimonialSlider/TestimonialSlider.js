@@ -158,7 +158,7 @@ const TestimonialSlider = ({ testimonials }) => {
           {/* Dynamic rating number */}
           <p style={{ fontSize: '1.6rem', fontWeight: 900, color: '#1e293b', margin: '2px 0 0', letterSpacing: '-0.03em', lineHeight: 1 }}>
             {avg.toFixed(1)}
-            <span style={{ fontSize: '0.85rem', color: '#94a3b8', fontWeight: 700 }}> / 5</span>
+            <span style={{ fontSize: '0.85rem', color: '#475569', fontWeight: 700 }}> / 5</span>
           </p>
 
           {/* Dynamic count */}

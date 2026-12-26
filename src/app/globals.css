@@ -1,20 +1,12 @@
 @import "tailwindcss";
 
-:root {
-  --font-nunito-sans: 'Nunito Sans', sans-serif;
-  --font-lora: 'Lora', serif;
-  --font-cormorant: 'Cormorant Garamond', serif;
-  --font-playfair: 'Playfair Display', serif;
-}
-
 @theme {
-  --color-primary: #EA6490;
-  --color-secondary: #4CA6AE;
-  --color-accent: #EA6490;
+  --color-primary: #C23564;
+  --color-secondary: #2D787F;
+  --color-accent: #C23564;
   --color-bg-light: #FAFAFA;
   --color-border: #E8E8E8;
-  --color-text-muted: #666666;
-  --font-playfair: 'Playfair Display', serif;
+  --color-text-muted: #595959;
   --font-primary: var(--font-nunito-sans), sans-serif;
   --font-heading: var(--font-playfair), serif;
 
@@ -48,7 +40,7 @@
   }
 
   .section-label {
-    @apply block text-[#EA6490] font-bold uppercase tracking-[0.2em] text-xs mb-4;
+    @apply block text-[#C23564] font-bold uppercase tracking-[0.2em] text-xs mb-4;
   }
 
   .section-title {
@@ -56,11 +48,11 @@
   }
   
   .section-title span {
-    @apply text-[#EA6490];
+    @apply text-[#C23564];
   }
 
   .section-subtitle {
-     @apply text-lg text-gray-500 max-w-2xl leading-relaxed;
+     @apply text-lg text-gray-600 max-w-2xl leading-relaxed;
   }
 
   .section-header {
@@ -73,11 +65,11 @@
   }
 
   .btn-primary {
-    @apply bg-[#EA6490] text-white shadow-lg shadow-[#EA6490]/20 hover:bg-[#d4547a] hover:shadow-xl hover:shadow-[#EA6490]/30;
+    @apply bg-[#C23564] text-white shadow-lg shadow-[#C23564]/20 hover:bg-[#a62a53] hover:shadow-xl hover:shadow-[#C23564]/30;
   }
 
   .btn-outline {
-    @apply border-2 border-[#EA6490] text-[#EA6490] hover:bg-[#EA6490] hover:text-white;
+    @apply border-2 border-[#C23564] text-[#C23564] hover:bg-[#C23564] hover:text-white;
   }
 
   /* ─── GRIDS ─── */

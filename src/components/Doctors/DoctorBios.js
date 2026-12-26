@@ -6,7 +6,7 @@ import { FaCheckCircle } from 'react-icons/fa';
 
 const DoctorBios = () => {
   return (
-    <section className="py-20 md:py-32 bg-[#519C92] overflow-hidden">
+    <section className="py-20 md:py-32 bg-[#2D787F] overflow-hidden">
      <div className="max-w-[1200px] mx-auto px-6 space-y-24 md:space-y-32">
         {/* --- DR. GURINDERJIT SINGH PURI (FOUNDER) --- */}
         <div className="space-y-12">
@@ -44,10 +44,10 @@ const DoctorBios = () => {
 
                 <Link
                   href="/dr-gurinderjit-singh/"
-                  className="inline-flex items-center gap-3 bg-[#EA6490] hover:bg-[#d4547a] text-white px-10 py-4 rounded-full text-sm font-bold uppercase tracking-widest transition-all shadow-lg hover:shadow-xl active:scale-95 group"
+                  className="inline-flex items-center gap-3 bg-[#C23564] hover:bg-[#a62a53] text-white px-10 py-4 rounded-full text-sm font-bold uppercase tracking-widest transition-all shadow-lg hover:shadow-xl active:scale-95 group"
                 >
-                  <FaCheckCircle className="text-[1.2rem] transition-transform group-hover:scale-110" />
-                  Read More
+                  <FaCheckCircle className="text-[1.2rem] transition-transform group-hover:scale-110" aria-hidden="true" />
+                  View Dr. Gurinderjit&apos;s Profile
                 </Link>
               </div>
             </div>
@@ -90,10 +90,10 @@ const DoctorBios = () => {
                 <div className="mt-8">
                   <Link
                     href="/dr-ashwajit-singh/"
-                    className="inline-flex items-center gap-3 bg-[#EA6490] hover:bg-[#d4547a] text-white px-10 py-4 rounded-full text-sm font-bold uppercase tracking-widest transition-all shadow-lg hover:shadow-xl active:scale-95 group"
+                    className="inline-flex items-center gap-3 bg-[#C23564] hover:bg-[#a62a53] text-white px-10 py-4 rounded-full text-sm font-bold uppercase tracking-widest transition-all shadow-lg hover:shadow-xl active:scale-95 group"
                   >
-                    <FaCheckCircle className="text-[1.2rem] transition-transform group-hover:scale-110" />
-                    Read More
+                    <FaCheckCircle className="text-[1.2rem] transition-transform group-hover:scale-110" aria-hidden="true" />
+                    View Dr. Ashwajit&apos;s Profile
                   </Link>
                 </div>
               </div>

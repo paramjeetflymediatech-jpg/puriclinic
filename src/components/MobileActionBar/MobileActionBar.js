@@ -21,7 +21,7 @@ export default function MobileActionBar() {
         </a>
         <Link
           href="/book-appointment/"
-          className="flex-1 inline-flex items-center justify-center gap-2 bg-[#EA6490] text-white py-3 px-4 rounded-full font-bold text-xs uppercase tracking-wider active:scale-95 transition-transform shadow-md"
+          className="flex-1 inline-flex items-center justify-center gap-2 bg-[#C23564] text-white py-3 px-4 rounded-full font-bold text-xs uppercase tracking-wider active:scale-95 transition-transform shadow-md"
         >
           <FaCalendarCheck size={12} aria-hidden="true" />
           <span>Book Visit</span>

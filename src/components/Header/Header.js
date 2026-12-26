@@ -37,13 +37,13 @@ const DropdownItem = ({ item }) => {
       <Link
         href={item.link}
         className={`flex items-center justify-between px-[18px] py-[10px] text-[14px] font-semibold whitespace-nowrap transition-colors duration-150 ${open
-            ? 'bg-[#4CA6AE] text-white'
-            : 'text-[#EA6490] hover:bg-[#4CA6AE] hover:text-white'
+            ? 'bg-[#2D787F] text-white'
+            : 'text-[#C23564] hover:bg-[#2D787F] hover:text-white'
           }`}
       >
         <span>{item.name}</span>
         {item.hasSubMenu && (
-          <FaCaretRight className="text-[12px] ml-6 flex-shrink-0" />
+          <FaCaretRight className="text-[12px] ml-6 flex-shrink-0" aria-hidden="true" />
         )}
       </Link>
 
@@ -53,7 +53,7 @@ const DropdownItem = ({ item }) => {
             <Link
               key={sub.name}
               href={sub.link}
-              className="block px-[18px] py-[10px] text-[#EA6490] text-[14px] font-medium whitespace-nowrap hover:bg-[#4CA6AE] hover:text-white transition-colors duration-150"
+              className="block px-[18px] py-[10px] text-[#C23564] text-[14px] font-medium whitespace-nowrap hover:bg-[#2D787F] hover:text-white transition-colors duration-150"
             >
               {sub.name}
             </Link>
@@ -75,38 +75,10 @@ const DropdownMenu = ({ items }) => (
 const Header = () => {
   const [scrolled, setScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [services, setServices] = useState([]);
-  const [doctors, setDoctors] = useState([]);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', handleScroll);
-
-    // Fetch dynamic services for the dropdown
-    const fetchServices = async () => {
-      try {
-        const res = await fetch('/api/services');
-        const data = await res.json();
-        if (data.services) setServices(data.services);
-      } catch (err) {
-        console.error("Header services fetch failed:", err);
-      }
-    };
-
-    // Fetch dynamic doctors for the dropdown
-    const fetchDoctors = async () => {
-      try {
-        const res = await fetch('/api/doctors');
-        const data = await res.json();
-        if (data.doctors) setDoctors(data.doctors);
-      } catch (err) {
-        console.error("Header doctors fetch failed:", err);
-      }
-    };
-
-    fetchServices();
-    fetchDoctors();
-
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -179,7 +151,7 @@ const Header = () => {
       >
         {/* TOP BAR */}
         <div
-          className={`bg-[#EA6490] text-white transition-opacity duration-300 hidden lg:block overflow-hidden h-[48px] ${
+          className={`bg-[#C23564] text-white transition-opacity duration-300 hidden lg:block overflow-hidden h-[48px] ${
             scrolled ? 'opacity-0' : 'opacity-100'
           }`}
         >
@@ -210,15 +182,17 @@ const Header = () => {
             {/* Right: social icons */}
             <div className="flex gap-[10px]">
               {SOCIAL_LINKS.social_links.map((item, i) => (
-                <div
+                <a
                   key={i}
-                  className="w-[30px] h-[30px] bg-white rounded-full flex items-center justify-center cursor-pointer hover:bg-[#4CA6AE] hover:text-white transition-all duration-200"
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={item.label}
+                  className="w-[30px] h-[30px] bg-white rounded-full flex items-center justify-center cursor-pointer hover:bg-[#2D787F] hover:text-white transition-all duration-200"
                   style={{ fontSize: '13px', color: item.color }}
                 >
-                  <a href={item.url} target='_blank'>
-                    {item.icon}
-                  </a>
-                </div>
+                  {item.icon}
+                </a>
               ))}
             </div>
 
@@ -251,7 +225,7 @@ const Header = () => {
                 <div key={nav.name} className="relative group">
                   <Link
                     href={nav.link}
-                    className="flex items-center gap-[5px] px-[13px] py-2 text-[#EA6490] hover:text-[#4CA6AE] transition-colors whitespace-nowrap"
+                    className="flex items-center gap-[5px] px-[13px] py-2 text-[#C23564] hover:text-[#2D787F] transition-colors whitespace-nowrap"
                     style={{
                       fontSize: '16px',
                       fontWeight: 700,
@@ -276,7 +250,7 @@ const Header = () => {
             <div className="hidden lg:block flex-shrink-0">
               <Link
                 href="/book-appointment/"
-                className="bg-[#EA6490] text-white rounded-full font-bold hover:bg-[#d4547a] transition-all inline-block whitespace-nowrap"
+                className="bg-[#C23564] text-white rounded-full font-bold hover:bg-[#a62a53] transition-all inline-block whitespace-nowrap"
                 style={{
                   fontSize: '16px',
                   fontWeight: 700,
@@ -290,9 +264,11 @@ const Header = () => {
 
             {/* Mobile toggle */}
             <button
-              className="lg:hidden text-[#EA6490] text-2xl p-1"
+              type="button"
+              className="lg:hidden text-[#C23564] text-2xl p-2"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               aria-label="Toggle menu"
+              aria-expanded={isMobileMenuOpen}
             >
               {isMobileMenuOpen ? <FaTimes /> : <FaBars />}
             </button>
@@ -308,20 +284,22 @@ const Header = () => {
                       <Link
                         href={nav.link}
                         className="py-4 flex-grow"
-                        style={{ color: '#EA6490', fontSize: '16px', fontWeight: 600 }}
+                        style={{ color: '#C23564', fontSize: '16px', fontWeight: 600 }}
                         onClick={() => setIsMobileMenuOpen(false)}
                       >
                         {nav.name}
                       </Link>
                       {nav.dropdown && (
                         <button
+                          type="button"
+                          aria-label={`Toggle ${nav.name} submenu`}
                           onClick={() => {
                             const current = document.getElementById(`mobile-dropdown-${nav.name}`);
                             if (current) current.classList.toggle('hidden');
                           }}
-                          className="p-4 text-[#EA6490]"
+                          className="p-4 text-[#C23564]"
                         >
-                          <FaCaretDown />
+                          <FaCaretDown aria-hidden="true" />
                         </button>
                       )}
                     </div>
@@ -333,20 +311,22 @@ const Header = () => {
                               <Link
                                 href={sub.link}
                                 className="py-2 flex-grow"
-                                style={{ color: '#4CA6AE', fontSize: '15px', fontWeight: 600 }}
+                                style={{ color: '#2D787F', fontSize: '15px', fontWeight: 600 }}
                                 onClick={() => setIsMobileMenuOpen(false)}
                               >
                                 {sub.name}
                               </Link>
                               {sub.hasSubMenu && (
                                 <button
+                                  type="button"
+                                  aria-label={`Toggle ${sub.name} submenu`}
                                   onClick={() => {
                                     const current = document.getElementById(`mobile-sub-dropdown-${sub.name.replace(/\s+/g, '-')}`);
                                     if (current) current.classList.toggle('hidden');
                                   }}
-                                  className="p-2 text-[#4CA6AE]"
+                                  className="p-2 text-[#2D787F]"
                                 >
-                                  <FaCaretDown />
+                                  <FaCaretDown aria-hidden="true" />
                                 </button>
                               )}
                             </div>
@@ -356,7 +336,7 @@ const Header = () => {
                                   <Link
                                     key={leaf.name}
                                     href={leaf.link}
-                                    className="block py-2 text-slate-500 text-sm font-medium hover:text-[#EA6490]"
+                                    className="block py-2 text-slate-600 text-sm font-medium hover:text-[#C23564]"
                                     onClick={() => setIsMobileMenuOpen(false)}
                                   >
                                     {leaf.name}
@@ -372,7 +352,7 @@ const Header = () => {
                 ))}
                 <Link
                   href="/book-appointment/"
-                  className="mt-6 text-center bg-[#EA6490] text-white py-4 rounded-full shadow-lg shadow-[#EA6490]/20"
+                  className="mt-6 text-center bg-[#C23564] text-white py-4 rounded-full shadow-lg shadow-[#C23564]/20"
                   style={{ fontSize: '16px', fontWeight: 700 }}
                   onClick={() => setIsMobileMenuOpen(false)}
                 >

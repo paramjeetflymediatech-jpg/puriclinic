@@ -168,7 +168,7 @@
 
 .date {
   font-size: 0.8rem;
-  color: #94a3b8;
+  color: #475569;
 }
 
 .cardG {
@@ -196,7 +196,7 @@
   display: flex;
   align-items: center;
   gap: 0.35rem;
-  color: #4285F4;
+  color: #1d4ed8;
   font-size: 0.8rem;
   font-weight: 700;
 }
@@ -216,7 +216,7 @@
   background: none;
   border: none;
   cursor: pointer;
-  color: #94a3b8;
+  color: #475569;
   font-size: 0.85rem;
   font-weight: 600;
   padding: 0;
@@ -280,7 +280,7 @@
 }
 
 .dotActive {
-  background: #EA6490;
+  background: #C23564;
   width: 24px;
   border-radius: 10px;
 }

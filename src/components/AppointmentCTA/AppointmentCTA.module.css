@@ -46,7 +46,7 @@
 .appointmentButton {
   display: inline-block;
   background-color: white;
-  color: #EA6490;
+  color: #C23564;
   padding: 16px 36px;
   border-radius: 50px;
   font-weight: 700;
@@ -60,11 +60,11 @@
 }
 
 .appointmentButton:hover {
-  background-color: #EA6490;
+  background-color: #C23564;
   color: white;
-  border-color: #EA6490;
+  border-color: #C23564;
   transform: translateY(-3px);
-  box-shadow: 0 8px 25px rgba(234, 100, 144, 0.4);
+  box-shadow: 0 8px 25px rgba(194, 53, 100, 0.4);
 }
 
 @media (min-width: 768px) {
