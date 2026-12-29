@@ -1,7 +1,11 @@
 import { NextResponse } from 'next/server';
 import { Appointment } from '@/lib/models';
-import nodemailer from 'nodemailer';
 import { verifyTurnstileToken } from '@/lib/turnstile';
+import {
+  createMailTransporter,
+  getClinicFromAddress,
+  getNotificationRecipients,
+} from '@/lib/mail';
 
 export async function POST(request) {
   try {
@@ -35,36 +39,29 @@ export async function POST(request) {
 
     // --- Send Email Notification ---
     try {
-      // Create transporter
-      const transporter = nodemailer.createTransport({
-        host: 'smtp-relay.brevo.com',
-        port: 587,
-        secure: false,
-        auth: {
-          user: process.env.SMTP_USER,
-          pass: process.env.SMTP_PASS,
-        },
-      });
+      const transporter = createMailTransporter();
+      const recipients = getNotificationRecipients('APPOINTMENT_RECEIVERS');
+      const from = getClinicFromAddress();
 
-      const mailOptions = {
-        from: `PuriSkinClinic <${process.env.CLINIC_EMAIL}>`,
-        to: `anujguptaflymedia@gmail.com, pravi.flymediatech@gmail.com, puriskinclinic@gmail.com`,
-        subject: `New Appointment Request - ${name}`,
-        html: `
-          <h3>New Appointment Request</h3>
-          <p><strong>Name:</strong> ${name}</p>
-          <p><strong>Phone:</strong> ${phone}</p>
-          <p><strong>Email:</strong> ${email || 'N/A'}</p>
-          <p><strong>Service:</strong> ${service || 'Not specified'}</p>
-          <p><strong>Message:</strong> ${message || 'None'}</p>
-        `,
-      };
+      if (transporter && from && recipients.length > 0) {
+        const mailOptions = {
+          from,
+          to: recipients,
+          subject: `New Appointment Request - ${name}`,
+          html: `
+            <h3>New Appointment Request</h3>
+            <p><strong>Name:</strong> ${name}</p>
+            <p><strong>Phone:</strong> ${phone}</p>
+            <p><strong>Email:</strong> ${email || 'N/A'}</p>
+            <p><strong>Service:</strong> ${service || 'Not specified'}</p>
+            <p><strong>Message:</strong> ${message || 'None'}</p>
+          `,
+        };
 
-      if (process.env.SMTP_USER && process.env.SMTP_PASS) {
         await transporter.sendMail(mailOptions);
         console.log('Admin notification email sent successfully.');
       } else {
-        console.warn('Mail credentials not provided; skipped sending email.');
+        console.warn('Mail credentials, sender, or recipients not provided; skipped sending email.');
       }
     } catch (emailError) {
       console.warn('Failed to send appointment email. Appointment saved in DB.', emailError);
