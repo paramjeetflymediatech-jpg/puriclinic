@@ -126,6 +126,10 @@ export const FAQ_DATA = {
     {
       question: "Will my existing hair be affected by hair transplant surgery?",
       answer: "No, through hair transplant surgery, the bald patches in your head get covered with the growth of new hair, without affecting your existing hair. Along with this, make sure to engage with the professionals of Puri Skin Clinic – the best hair transplant clinic in Ludhiana, for effective guidance over this."
+    },
+    {
+      question: "How to choose between PRP, GFC and Exosome therapy?",
+      answer: 'PRP treatment is ideal for mild hair fall and you are on a budget. GFC is a popular choice that balances budget and gives faster results. It perfect for heavy active shedding in both male and females. Exosome therapy serves as a gold standard for hair loss treatments in Ludhiana as you get improved hair density and thickness after a couple of sessions but it’s expensive. For cost, results and other detailed insights see our detailed guide on <a href="https://puriskinclinic.com/prp-vs-gfc-vs-exosome-therapy-ludhiana/">PRP vs GFC vs Exosome therapy in Ludhiana</a>.'
     }
   ],
   fillers: [
